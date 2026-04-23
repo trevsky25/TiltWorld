@@ -1,0 +1,17 @@
+{
+  "name": "First Tilt",
+  "marbleStart": [-2, 0.85, 0],
+  "goal": {
+    "position": [3, 0, 0],
+    "size": [4, 0.5, 4],
+    "holeRadius": 0.55
+  },
+  "blocks": [
+    { "type": "platform", "position": [-1, 0, 0], "size": [4, 0.5, 4] },
+
+    { "type": "wall", "position": [1, 0.55, 1.9],   "size": [8, 0.6, 0.2] },
+    { "type": "wall", "position": [1, 0.55, -1.9],  "size": [8, 0.6, 0.2] },
+    { "type": "wall", "position": [-2.9, 0.55, 0],  "size": [0.2, 0.6, 4] },
+    { "type": "wall", "position": [4.9, 0.55, 0],   "size": [0.2, 0.6, 4] }
+  ]
+}

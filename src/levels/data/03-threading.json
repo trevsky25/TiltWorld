@@ -1,0 +1,21 @@
+{
+  "name": "Threading",
+  "marbleStart": [-4, 0.85, 0],
+  "goal": {
+    "position": [4, 0, 0],
+    "size": [3, 0.5, 3],
+    "holeRadius": 0.5
+  },
+  "blocks": [
+    { "type": "platform", "position": [-4, 0, 0], "size": [3, 0.5, 3] },
+    { "type": "platform", "position": [0, 0, 0],  "size": [5, 0.5, 1] },
+
+    { "type": "wall", "position": [-4, 0.55, 1.4],  "size": [3, 0.6, 0.2] },
+    { "type": "wall", "position": [-4, 0.55, -1.4], "size": [3, 0.6, 0.2] },
+    { "type": "wall", "position": [-5.4, 0.55, 0],  "size": [0.2, 0.6, 3] },
+
+    { "type": "wall", "position": [4, 0.55, 1.4],   "size": [3, 0.6, 0.2] },
+    { "type": "wall", "position": [4, 0.55, -1.4],  "size": [3, 0.6, 0.2] },
+    { "type": "wall", "position": [5.4, 0.55, 0],   "size": [0.2, 0.6, 3] }
+  ]
+}

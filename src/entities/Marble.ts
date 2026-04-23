@@ -1,0 +1,105 @@
+import * as THREE from 'three';
+import RAPIER from '@dimforge/rapier3d-compat';
+import { Config } from '../core/Config';
+
+export class Marble {
+  readonly mesh: THREE.Mesh;
+  readonly body: RAPIER.RigidBody;
+  readonly collider: RAPIER.Collider;
+
+  private prevPos = new THREE.Vector3();
+  private prevQuat = new THREE.Quaternion();
+  private currPos = new THREE.Vector3();
+  private currQuat = new THREE.Quaternion();
+
+  constructor(scene: THREE.Scene, world: RAPIER.World) {
+    const { radius, mass, friction, restitution, linearDamping, angularDamping, startPosition } =
+      Config.marble;
+
+    const geometry = new THREE.SphereGeometry(radius, 48, 32);
+    const material = new THREE.MeshStandardMaterial({
+      color: 0xb0b6c0,
+      roughness: 0.45,
+      metalness: 0.4,
+      envMapIntensity: 0.0,
+    });
+    this.mesh = new THREE.Mesh(geometry, material);
+    this.mesh.castShadow = true;
+    this.mesh.receiveShadow = true;
+    scene.add(this.mesh);
+
+    const bodyDesc = RAPIER.RigidBodyDesc.dynamic()
+      .setTranslation(startPosition.x, startPosition.y, startPosition.z)
+      .setLinearDamping(linearDamping)
+      .setAngularDamping(angularDamping)
+      .setCcdEnabled(true);
+    this.body = world.createRigidBody(bodyDesc);
+
+    const colliderDesc = RAPIER.ColliderDesc
+      .ball(radius)
+      .setDensity(mass / ((4 / 3) * Math.PI * radius * radius * radius))
+      .setFriction(friction)
+      .setRestitution(restitution)
+      // Emit contact-force events only on real impacts (threshold >> the
+      // ~13 N rolling-gravity contact). Also enable collision events so
+      // sensor-based mechanics (pads, collectibles) get notified.
+      .setActiveEvents(
+        RAPIER.ActiveEvents.CONTACT_FORCE_EVENTS | RAPIER.ActiveEvents.COLLISION_EVENTS,
+      )
+      .setContactForceEventThreshold(35.0);
+    this.collider = world.createCollider(colliderDesc, this.body);
+
+    this.snapshotTransforms();
+    this.prevPos.copy(this.currPos);
+    this.prevQuat.copy(this.currQuat);
+  }
+
+  snapshotTransforms(): void {
+    this.prevPos.copy(this.currPos);
+    this.prevQuat.copy(this.currQuat);
+    const t = this.body.translation();
+    const r = this.body.rotation();
+    this.currPos.set(t.x, t.y, t.z);
+    this.currQuat.set(r.x, r.y, r.z, r.w);
+  }
+
+  sync(alpha: number): void {
+    this.mesh.position.lerpVectors(this.prevPos, this.currPos, alpha);
+    this.mesh.quaternion.copy(this.prevQuat).slerp(this.currQuat, alpha);
+  }
+
+  respawn(worldPos: THREE.Vector3): void {
+    this.body.setTranslation({ x: worldPos.x, y: worldPos.y, z: worldPos.z }, true);
+    this.body.setLinvel({ x: 0, y: 0, z: 0 }, true);
+    this.body.setAngvel({ x: 0, y: 0, z: 0 }, true);
+    this.body.setRotation({ x: 0, y: 0, z: 0, w: 1 }, true);
+
+    this.currPos.copy(worldPos);
+    this.currQuat.set(0, 0, 0, 1);
+    this.prevPos.copy(this.currPos);
+    this.prevQuat.copy(this.currQuat);
+    this.mesh.position.copy(this.currPos);
+    this.mesh.quaternion.copy(this.currQuat);
+  }
+
+  worldPosition(out: THREE.Vector3): THREE.Vector3 {
+    const t = this.body.translation();
+    out.set(t.x, t.y, t.z);
+    return out;
+  }
+
+  linearVelocity(out: THREE.Vector3): THREE.Vector3 {
+    const v = this.body.linvel();
+    out.set(v.x, v.y, v.z);
+    return out;
+  }
+
+  // Live-tunable knobs (used by the Tweakpane dev panel).
+  applyTuning(): void {
+    const m = Config.marble;
+    this.body.setLinearDamping(m.linearDamping);
+    this.body.setAngularDamping(m.angularDamping);
+    this.collider.setFriction(m.friction);
+    this.collider.setRestitution(m.restitution);
+  }
+}

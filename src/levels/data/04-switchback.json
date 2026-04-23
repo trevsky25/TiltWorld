@@ -1,0 +1,20 @@
+{
+  "name": "Switchback",
+  "marbleStart": [-3, 0.85, 0],
+  "goal": {
+    "position": [0, 0, -3],
+    "size": [3, 0.5, 3],
+    "holeRadius": 0.5
+  },
+  "blocks": [
+    { "type": "platform", "position": [-3, 0, 0], "size": [3, 0.5, 3] },
+    { "type": "platform", "position": [0, 0, 0],  "size": [3, 0.5, 3] },
+
+    { "type": "wall", "position": [-1.5, 0.55,  1.6], "size": [6.2, 0.6, 0.2] },
+    { "type": "wall", "position": [-4.6, 0.55,  0],   "size": [0.2, 0.6, 3.2] },
+    { "type": "wall", "position": [-3,   0.55, -1.6], "size": [3.2, 0.6, 0.2] },
+    { "type": "wall", "position": [ 1.6, 0.55, -1.5], "size": [0.2, 0.6, 6.2] },
+    { "type": "wall", "position": [-1.6, 0.55, -3],   "size": [0.2, 0.6, 3.2] },
+    { "type": "wall", "position": [ 0,   0.55, -4.6], "size": [3.2, 0.6, 0.2] }
+  ]
+}
