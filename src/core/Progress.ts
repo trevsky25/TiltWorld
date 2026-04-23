@@ -1,15 +1,18 @@
 import { Storage } from './Storage';
+import { GhostRun } from '../entities/GhostMarble';
 
 interface ProgressData {
   unlockedIndex: number;                    // highest level index unlocked (0-based)
   bestTimes: Record<number, number>;        // index -> best time in seconds
   lastPlayedIndex: number;                  // last level the player loaded
+  ghosts: Record<number, GhostRun>;         // index -> recorded best run
 }
 
 const DEFAULT: ProgressData = {
   unlockedIndex: 0,
   bestTimes: {},
   lastPlayedIndex: 0,
+  ghosts: {},
 };
 
 const KEY = 'progress';
@@ -23,6 +26,7 @@ export class Progress {
       unlockedIndex: stored.unlockedIndex ?? DEFAULT.unlockedIndex,
       bestTimes: stored.bestTimes ?? {},
       lastPlayedIndex: stored.lastPlayedIndex ?? DEFAULT.lastPlayedIndex,
+      ghosts: stored.ghosts ?? {},
     };
   }
 
@@ -56,8 +60,17 @@ export class Progress {
     return { isBest: false, previousBest: prev };
   }
 
+  ghost(index: number): GhostRun | null {
+    return this.data.ghosts[index] ?? null;
+  }
+
+  saveGhost(index: number, run: GhostRun): void {
+    this.data.ghosts[index] = run;
+    this.save();
+  }
+
   reset(): void {
-    this.data = { unlockedIndex: 0, bestTimes: {}, lastPlayedIndex: 0 };
+    this.data = { unlockedIndex: 0, bestTimes: {}, lastPlayedIndex: 0, ghosts: {} };
     this.save();
   }
 

@@ -37,16 +37,27 @@ export class SettingsPanel {
           </label>
 
           <label class="tw-setting">
+            <span class="tw-setting-label">Input</span>
+            <span class="tw-setting-control">
+              <select data-key="inputMode">
+                <option value="auto">Auto</option>
+                <option value="pointer">Mouse / touch</option>
+                <option value="tilt">Tilt the device</option>
+              </select>
+            </span>
+          </label>
+
+          <label class="tw-setting">
             <span class="tw-setting-label">Auto-restart on fall</span>
             <span class="tw-setting-control">
               <input type="checkbox" data-key="autoRestartOnFall">
             </span>
           </label>
 
-          <label class="tw-setting tw-setting-disabled">
-            <span class="tw-setting-label">Audio (coming soon)</span>
+          <label class="tw-setting">
+            <span class="tw-setting-label">Mute audio</span>
             <span class="tw-setting-control">
-              <input type="checkbox" data-key="audioMuted" disabled>
+              <input type="checkbox" data-key="audioMuted">
             </span>
           </label>
         </div>
@@ -81,6 +92,18 @@ export class SettingsPanel {
     autoR.checked = this.settings.data.autoRestartOnFall;
     autoR.addEventListener('change', () => {
       this.settings.set('autoRestartOnFall', autoR.checked);
+    });
+
+    const mute = this.el.querySelector<HTMLInputElement>('[data-key="audioMuted"]')!;
+    mute.checked = this.settings.data.audioMuted;
+    mute.addEventListener('change', () => {
+      this.settings.set('audioMuted', mute.checked);
+    });
+
+    const inputMode = this.el.querySelector<HTMLSelectElement>('[data-key="inputMode"]')!;
+    inputMode.value = this.settings.data.inputMode;
+    inputMode.addEventListener('change', () => {
+      this.settings.set('inputMode', inputMode.value as 'auto' | 'pointer' | 'tilt');
     });
   }
 
@@ -121,6 +144,14 @@ function injectSettingsStyles(): void {
     }
     .tw-setting-control input[type="checkbox"] {
       accent-color: #66ffd0; width: 18px; height: 18px;
+    }
+    .tw-setting-control select {
+      background: rgba(8,12,28,0.7);
+      color: #d6e0f4;
+      border: 1px solid rgba(214,224,244,0.3);
+      padding: 6px 10px;
+      font-family: 'SF Mono', monospace;
+      font-size: 12px;
     }
     .tw-setting-value { min-width: 36px; text-align: right; }
     .tw-setting-disabled { opacity: 0.4; }

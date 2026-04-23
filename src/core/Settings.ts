@@ -1,15 +1,19 @@
 import { Storage } from './Storage';
 
+export type InputMode = 'auto' | 'pointer' | 'tilt';
+
 export interface SettingsData {
-  tiltSensitivity: number;     // 0.4 (low) .. 1.6 (high), default 1.0
-  audioMuted: boolean;         // placeholder; audio lands later
-  autoRestartOnFall: boolean;  // respawn vs. wait-for-R when marble falls
+  tiltSensitivity: number;       // 0.4 (low) .. 1.6 (high), default 1.0
+  audioMuted: boolean;
+  autoRestartOnFall: boolean;    // respawn vs. wait-for-R when marble falls
+  inputMode: InputMode;          // 'auto' = touch on phone, mouse on desktop
 }
 
 const DEFAULT: SettingsData = {
   tiltSensitivity: 1.0,
   audioMuted: false,
   autoRestartOnFall: true,
+  inputMode: 'auto',
 };
 
 const KEY = 'settings';

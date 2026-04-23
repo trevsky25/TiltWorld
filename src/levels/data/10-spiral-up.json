@@ -1,0 +1,27 @@
+{
+  "name": "Spiral Up",
+  "marbleStart": [-4, 0.85, 0],
+  "goal": {
+    "position": [4, 2.5, 0],
+    "size": [2.5, 0.5, 2.5],
+    "holeRadius": 0.5
+  },
+  "blocks": [
+    { "type": "platform", "position": [-4, 0, 0], "size": [2.5, 0.5, 3] },
+    { "type": "pad",      "position": [-1, 0, 0], "size": [1.2, 0.5, 1.2], "jumpStrength": 6.5 },
+    { "type": "platform", "position": [1.5, 1.2, 0], "size": [2.5, 0.4, 2] },
+    { "type": "pad",      "position": [1.5, 1.55, 0], "size": [1.2, 0.3, 1.2], "jumpStrength": 7.0 },
+
+    { "type": "wall", "position": [-4, 0.55,  1.6], "size": [2.5, 0.6, 0.2] },
+    { "type": "wall", "position": [-4, 0.55, -1.6], "size": [2.5, 0.6, 0.2] },
+    { "type": "wall", "position": [-5.3, 0.55, 0],  "size": [0.2, 0.6, 3] },
+
+    { "type": "wall", "position": [1.5, 1.75,  1.1], "size": [2.5, 0.6, 0.2] },
+    { "type": "wall", "position": [1.5, 1.75, -1.1], "size": [2.5, 0.6, 0.2] },
+    { "type": "wall", "position": [0.2, 1.75, 0],    "size": [0.2, 0.6, 2] },
+
+    { "type": "wall", "position": [4, 3.05,  1.35], "size": [2.5, 0.6, 0.2] },
+    { "type": "wall", "position": [4, 3.05, -1.35], "size": [2.5, 0.6, 0.2] },
+    { "type": "wall", "position": [5.3, 3.05, 0],   "size": [0.2, 0.6, 2.5] }
+  ]
+}

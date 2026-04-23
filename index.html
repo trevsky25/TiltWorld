@@ -2,10 +2,22 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0c1235" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="/manifest.webmanifest" />
     <title>Tilt World</title>
     <style>
-      html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0a0a14; }
+      html, body {
+        margin: 0; padding: 0; height: 100%;
+        overflow: hidden; background: #0a0a14;
+        /* Lock all touch gestures so the page doesn't scroll/zoom while tilting. */
+        overscroll-behavior: none;
+        touch-action: none;
+        -webkit-user-select: none; user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
       #app { width: 100vw; height: 100vh; display: block; }
       canvas { display: block; }
     </style>

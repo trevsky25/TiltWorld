@@ -7,6 +7,9 @@ import { PostProcessing } from './PostProcessing';
 import { Config } from './Config';
 import { Settings } from './Settings';
 import { Progress } from './Progress';
+import { AudioManager } from './AudioManager';
+import { GhostRecorder } from './GhostRecorder';
+import { GhostMarble } from '../entities/GhostMarble';
 import { Island } from '../entities/Island';
 import { Marble } from '../entities/Marble';
 import { MarbleTrail } from '../entities/MarbleTrail';
@@ -26,6 +29,14 @@ import { SettingsPanel } from '../ui/SettingsPanel';
 
 export type GameState = 'menu' | 'playing' | 'paused' | 'complete';
 
+// Auto-resolves to 'tilt' on touch devices that have an accelerometer,
+// otherwise 'pointer' (mouse + touch screen position).
+const resolveInputMode = (mode: 'auto' | 'pointer' | 'tilt'): 'pointer' | 'tilt' => {
+  if (mode !== 'auto') return mode;
+  const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  return isTouch ? 'tilt' : 'pointer';
+};
+
 export class Game {
   private renderer: Renderer;
   private post!: PostProcessing;
@@ -33,6 +44,7 @@ export class Game {
   private input: InputController;
   private settings: Settings;
   private progress: Progress;
+  private audio: AudioManager;
   private island!: Island;
   private marble!: Marble;
   private trail!: MarbleTrail;
@@ -51,6 +63,9 @@ export class Game {
 
   private padByHandle = new Map<number, Pad>();
   private collectibleByHandle = new Map<number, Collectible>();
+
+  private ghostRecorder = new GhostRecorder();
+  private ghost: GhostMarble | null = null;
 
   private respawnBuffer = new THREE.Vector3();
   private marblePosBuffer = new THREE.Vector3();
@@ -74,9 +89,16 @@ export class Game {
     this.physics = physics;
     this.settings = new Settings();
     this.progress = new Progress();
+    this.audio = new AudioManager();
+    this.audio.setMuted(this.settings.data.audioMuted);
     this.input = new InputController();
     this.input.setSensitivity(this.settings.data.tiltSensitivity);
-    this.settings.onChange((s) => this.input.setSensitivity(s.tiltSensitivity));
+    this.input.setMode(resolveInputMode(this.settings.data.inputMode));
+    this.settings.onChange((s) => {
+      this.input.setSensitivity(s.tiltSensitivity);
+      this.input.setMode(resolveInputMode(s.inputMode));
+      this.audio.setMuted(s.audioMuted);
+    });
     this.hud = new HUD(container, { onMenu: () => this.pauseGame() });
     this.overlay = new LevelComplete(container);
     this.cameraHome.copy(this.renderer.camera.position);
@@ -155,6 +177,9 @@ export class Game {
   }
 
   private startLevel(index: number): void {
+    // Browsers require a user gesture to unlock the audio context.
+    this.audio.ensureStarted();
+
     this.levels.setIndex(index);
     this.progress.setLastPlayed(index);
     this.loadLevel(true);
@@ -214,6 +239,17 @@ export class Game {
     for (const p of this.level.pads) this.padByHandle.set(p.collider.handle, p);
     for (const c of this.level.collectibles) this.collectibleByHandle.set(c.collider.handle, c);
 
+    // Spawn ghost from the saved best run for this level (if one exists).
+    // GhostMarble parents under island.group so island.clear() disposes it
+    // along with everything else next time we load a level.
+    this.ghost = null;
+    const savedGhost = this.progress.ghost(this.levels.currentIndex);
+    if (savedGhost) {
+      this.ghost = new GhostMarble(this.island, savedGhost, Config.marble.radius);
+      this.ghost.reset();
+    }
+    this.ghostRecorder.reset();
+
     this.island.resetTilt();
     this.respawnMarble();
     this.trail.reset();
@@ -225,6 +261,8 @@ export class Game {
     this.island.localToWorld(this.level.marbleStartLocal, this.respawnBuffer);
     this.marble.respawn(this.respawnBuffer);
     this.trail.reset();
+    this.ghostRecorder.reset();
+    this.ghost?.reset();
   }
 
   private installKeyBindings(): void {
@@ -306,6 +344,10 @@ export class Game {
     this.marble.linearVelocity(this.velBuffer);
     const speed = this.velBuffer.length();
     this.trail.update(this.marblePosBuffer, speed, dt);
+    this.audio.setRollSpeed(speed);
+
+    this.ghostRecorder.update(dt, this.marblePosBuffer, this.island);
+    if (this.ghost) this.ghost.update(this.ghostRecorder.currentTime);
 
     this.processImpacts();
     this.applyCameraShake(dt);
@@ -326,8 +368,14 @@ export class Game {
     const idx = this.levels.currentIndex;
     const result = this.progress.recordTime(idx, time);
     this.progress.unlock(Math.min(idx + 1, this.levels.total - 1));
+    if (result.isBest) {
+      // Persist this run as the new ghost so future attempts race against it.
+      this.progress.saveGhost(idx, this.ghostRecorder.finish());
+    }
 
     this.shakeAmount = Math.max(this.shakeAmount, 0.04);
+    this.audio.setRollSpeed(0);
+    this.audio.playWin();
     const subtitle = this.levels.isLast
       ? 'Campaign complete — press SPACE for menu'
       : 'Press SPACE for next level';
@@ -373,6 +421,7 @@ export class Game {
     const v = this.marble.body.linvel();
     this.marble.body.setLinvel({ x: v.x, y: pad.jumpStrength, z: v.z }, true);
     pad.pulse();
+    this.audio.playPad();
   }
 
   private collect(c: Collectible): void {
@@ -381,6 +430,7 @@ export class Game {
     this.level.collected += 1;
     this.hud.setCollectibles(this.level.collected, this.level.totalCollectibles);
     if (this.level.allCollected) this.level.goal.setArmed(true);
+    this.audio.playCollect();
   }
 
   private processImpacts(): void {
@@ -398,6 +448,7 @@ export class Game {
     );
     if (maxImpact && maxImpact.magnitude >= cfg.flashThreshold) {
       this.impacts.spawn(maxImpact.pos, maxImpact.magnitude * cfg.flashScale);
+      this.audio.playImpact(maxImpact.magnitude);
     }
   }
 

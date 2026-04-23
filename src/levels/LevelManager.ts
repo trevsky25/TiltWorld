@@ -12,6 +12,12 @@ import level05 from './data/05-ice-slide.json';
 import level06 from './data/06-treasure.json';
 import level07 from './data/07-bounce.json';
 import level08 from './data/08-carousel.json';
+import level09 from './data/09-tarpit-drift.json';
+import level10 from './data/10-spiral-up.json';
+import level11 from './data/11-garden.json';
+import level12 from './data/12-the-maze.json';
+import level13 from './data/13-ramp-loop.json';
+import level14 from './data/14-orbital.json';
 
 const CAMPAIGN: LevelData[] = [
   level01 as LevelData,
@@ -22,6 +28,12 @@ const CAMPAIGN: LevelData[] = [
   level06 as LevelData,
   level07 as LevelData,
   level08 as LevelData,
+  level09 as LevelData,
+  level10 as LevelData,
+  level11 as LevelData,
+  level12 as LevelData,
+  level13 as LevelData,
+  level14 as LevelData,
 ];
 
 export class LevelManager {

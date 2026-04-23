@@ -1,0 +1,32 @@
+{
+  "name": "Orbital",
+  "marbleStart": [-4, 0.85, 0],
+  "goal": {
+    "position": [4, 0, 0],
+    "size": [2, 0.5, 2],
+    "holeRadius": 0.45
+  },
+  "blocks": [
+    { "type": "platform", "position": [-4, 0, 0], "size": [2.5, 0.5, 2.5] },
+    { "type": "platform", "position": [4, 0, 0],  "size": [2.5, 0.5, 2.5] },
+
+    {
+      "type": "platform",
+      "position": [0, 0, 0],
+      "size": [4, 0.4, 0.8],
+      "motion": { "kind": "rotate", "axis": [0, 1, 0], "frequency": 0.18 }
+    },
+
+    { "type": "wall", "position": [-4, 0.55,  1.35], "size": [2.5, 0.6, 0.2] },
+    { "type": "wall", "position": [-4, 0.55, -1.35], "size": [2.5, 0.6, 0.2] },
+    { "type": "wall", "position": [-5.35, 0.55, 0],  "size": [0.2, 0.6, 2.5] },
+
+    { "type": "wall", "position": [4, 0.55,  1.35], "size": [2.5, 0.6, 0.2] },
+    { "type": "wall", "position": [4, 0.55, -1.35], "size": [2.5, 0.6, 0.2] },
+    { "type": "wall", "position": [5.35, 0.55, 0],  "size": [0.2, 0.6, 2.5] }
+  ],
+  "collectibles": [
+    { "position": [0, 0.85, 2.6] },
+    { "position": [0, 0.85, -2.6] }
+  ]
+}
