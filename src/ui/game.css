@@ -502,7 +502,7 @@ h2 {
   position: absolute;
   inset: 0;
   z-index: 3;
-  padding: 26px var(--gutter);
+  padding: max(26px, env(safe-area-inset-top)) max(var(--gutter), env(safe-area-inset-right)) 26px max(var(--gutter), env(safe-area-inset-left));
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -553,6 +553,28 @@ h2 {
   bottom: max(25px, env(safe-area-inset-bottom));
   font-size: 13px;
   white-space: nowrap;
+}
+.hud-motion {
+  position: absolute;
+  bottom: calc(max(25px, env(safe-area-inset-bottom)) + 38px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+}
+.hud-motion button, .hud-motion span:not(:empty) {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 24px;
+  border: 1px solid #b9a7d04a;
+  color: #eee6ff;
+  background: #171223eb;
+}
+.hud-motion button {
+  min-height: 44px;
+  pointer-events: auto;
+  font: inherit;
 }
 .goal-dot {
   background: var(--gold);
@@ -691,7 +713,7 @@ h2 {
     gap: 12px;
   }
   .hud {
-    padding: 16px;
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 16px max(16px, env(safe-area-inset-left));
   }
   .hud-time {
     top: 68px;

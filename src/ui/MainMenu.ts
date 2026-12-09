@@ -51,7 +51,7 @@ export class MainMenu {
           <section class="glass"><div class="stat-icon">${icon('flag')}</div><div class="stat-copy"><div class="eyebrow">Current level</div><div class="stat-value"><small class="level-index"></small> <b data-current></b></div></div></section>
           <section class="glass"><div class="stat-icon">${icon('clock')}</div><div class="stat-copy"><div class="eyebrow">Personal best</div><div class="stat-value" data-best></div></div></section>
         </div>
-        <footer><div class="shortcuts"><span>${icon('mouse')}<span class="desktop-hint">Mouse to tilt</span><span class="touch-hint">Touch to tilt</span></span><span><kbd>R</kbd> Restart</span><span><kbd>Esc</kbd> Pause</span></div><span class="save-note"><i></i> Local save</span></footer>
+        <footer><div class="shortcuts"><span>${icon('mouse')}<span class="desktop-hint">Mouse to tilt</span><span class="touch-hint">Tilt or touch</span></span><span><kbd>R</kbd> Restart</span><span><kbd>Esc</kbd> Pause</span></div><span class="save-note"><i></i> Local save</span></footer>
       </section>`;
     parent.append(this.el);
     lightGlass(this.el);
@@ -65,7 +65,7 @@ export class MainMenu {
     this.guide.setAttribute('aria-labelledby', 'help-title');
     this.guide.innerHTML = `<button class="icon-button dialog-close" aria-label="Close instructions">${icon('close')}</button>
       <div class="eyebrow">Controls</div><h2 id="help-title">How to play</h2>
-      <div class="guide-row">${icon('mouse')}<div><strong>Tilt the island</strong><p>Move your pointer or touch the screen to lower that edge. Return to the center to level the island. Arrow keys also tilt. On supported phones, lean the device to steer.</p></div></div>
+      <div class="guide-row">${icon('mouse')}<div><strong>Tilt the island</strong><p>Move your pointer or touch the screen to lower that edge. Return to the center to level the island. Arrow keys also tilt. On iPhone, allow motion when you start. Hold your phone comfortably, then lower an edge to roll that way. Tap Recenter tilt to set a new resting angle.</p></div></div>
       <div class="guide-row">${icon('target')}<div><strong>Find the gold ring</strong><p>Roll into the cup to finish. On gem levels, collect every crystal to light the ring.</p></div></div>
       <div class="guide-row">${icon('keys')}<div><strong>Take another run</strong><p>Press R to restart. Space or Esc pauses the game.</p></div></div>
       <button class="action primary guide-done">Got it ${icon('check')}</button>`;

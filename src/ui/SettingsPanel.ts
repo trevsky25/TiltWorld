@@ -125,7 +125,7 @@ export class SettingsPanel {
     range('sensitivity', s.tiltSensitivity, s.tiltSensitivity.toFixed(2) + '×');
     range('volume', Math.round(s.volume * 100), Math.round(s.volume * 100) + '%');
     this.el.querySelector<HTMLInputElement>('input[value=' + s.inputMode + ']')!.checked = true;
-    const modeNotes = { auto: 'Uses device tilt when available, with pointer and keyboard support.', pointer: 'Move your mouse or touch the screen to lower that edge.', tilt: 'Lean a supported device to steer. Arrow keys work on any keyboard.' };
+    const modeNotes = { auto: 'On iPhone, allow motion when you start to steer by tilting. Touch also works when motion is off.', pointer: 'Move your mouse or touch the screen to lower that edge.', tilt: 'Hold your device comfortably as the level starts. Lower an edge to steer, or tap Recenter tilt to change the neutral angle.' };
     this.el.querySelector('.mode-note')!.textContent = modeNotes[s.inputMode];
     input('game-sound').checked = !s.audioMuted;
     input('respawn').checked = s.autoRestartOnFall;

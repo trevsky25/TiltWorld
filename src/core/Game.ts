@@ -76,7 +76,13 @@ export class Game {
   ) {
     this.renderer = new Renderer(container);
     this.physics = physics;
-    this.hud = new HUD(container, { onMenu: () => this.pauseGame(), onReset: () => this.restartLevel() });
+    this.hud = new HUD(container, {
+      onMenu: () => this.pauseGame(),
+      onReset: () => this.restartLevel(),
+      onRecenter: () => this.input.recenterTilt(),
+    });
+    input.onMotionChange = (state) => this.hud.setMotion(state);
+    this.hud.setMotion(input.motionState);
     this.overlay = new LevelComplete(
       container,
       () => this.nextLevel(),

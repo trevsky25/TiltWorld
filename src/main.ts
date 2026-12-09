@@ -39,12 +39,13 @@ const menu = new MainMenu(container, progress, settings, previewAudio, async (in
   menu.busy(true);
   menu.status('Preparing the island…');
   try {
-    void input.enableOrientation();
+    const motionPermission = input.enableOrientation();
     void audio.ensureStarted().catch(() => {});
     if (!game) {
       const { Game } = await import('./core/Game');
       game = await Game.start(container, settings, progress, audio, input, (page) => menu.show(page));
     }
+    await motionPermission;
     game.startLevel(index);
     menu.hide();
   } catch (error) {

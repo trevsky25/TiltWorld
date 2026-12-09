@@ -28,6 +28,11 @@ export const Config = {
     maxAcceleration: 1.95, // radians per second squared
     maxAngularSpeed: 0.9,
   },
+  input: {
+    deadZoneDegrees: 1,
+    fullTiltDegrees: 30,
+    sensorWaitMs: 1800,
+  },
   camera: {
     heading: Math.PI / 8,
     elevation: Math.PI / 4.5,
