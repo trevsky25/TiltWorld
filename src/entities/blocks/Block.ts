@@ -1,7 +1,9 @@
+import { rotationAngle } from '../../utils/math';
 import * as THREE from 'three';
 import RAPIER from '@dimforge/rapier3d-compat';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { Animatable, Island } from '../Island';
-import { BlockMotion } from '../../levels/types';
+import { BlockMotion, Surface } from '../../levels/types';
 
 export interface BoxBlockOptions {
   position: { x: number; y: number; z: number };
@@ -16,13 +18,14 @@ export interface BoxBlockOptions {
   metalness?: number;
   envMapIntensity?: number;
   motion?: BlockMotion;
+  surface?: Surface;
 }
 
 // Shared base for box-shaped kinematic level pieces (Platform, Wall, Ramp).
 // Optionally accepts a `motion` config for local animation that runs on top
 // of the global island tilt.
 export class Block implements Animatable {
-  readonly mesh: THREE.Mesh;
+  readonly mesh: THREE.Mesh<RoundedBoxGeometry, THREE.MeshStandardMaterial>;
   readonly body: RAPIER.RigidBody;
   private motion?: BlockMotion;
   private basePos = new THREE.Vector3();
@@ -31,7 +34,8 @@ export class Block implements Animatable {
   private animQuat = new THREE.Quaternion();
 
   protected constructor(island: Island, world: RAPIER.World, opts: BoxBlockOptions) {
-    const geometry = new THREE.BoxGeometry(opts.size.x, opts.size.y, opts.size.z);
+    const bevel = Math.min(0.08, opts.size.x * 0.18, opts.size.y * 0.32, opts.size.z * 0.18);
+    const geometry = new RoundedBoxGeometry(opts.size.x, opts.size.y, opts.size.z, 3, bevel);
     const material = new THREE.MeshStandardMaterial({
       color: opts.color ?? 0x6c7a89,
       roughness: opts.roughness ?? 0.85,
@@ -57,6 +61,8 @@ export class Block implements Animatable {
       .cuboid(opts.size.x / 2, opts.size.y / 2, opts.size.z / 2)
       .setFriction(opts.friction ?? 0.6)
       .setRestitution(opts.restitution ?? 0.1);
+    this.body.userData = opts.surface ?? 'normal';
+    if (opts.surface === 'ice') colDesc.setFrictionCombineRule(RAPIER.CoefficientCombineRule.Min);
     world.createCollider(colDesc, this.body);
 
     island.group.add(this.mesh);
@@ -83,7 +89,7 @@ export class Block implements Animatable {
         this.basePos.z + this.motionAxis.z * offset,
       );
     } else { // 'rotate'
-      this.animQuat.setFromAxisAngle(this.motionAxis, t);
+      this.animQuat.setFromAxisAngle(this.motionAxis, rotationAngle(t, m.dockingStops));
       this.mesh.quaternion.copy(this.baseQuat).multiply(this.animQuat);
     }
   }

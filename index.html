@@ -1,29 +1,14 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
-    <meta name="theme-color" content="#0c1235" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#100d17">
+    <meta name="description" content="Tilt a floating island and guide a marble through fourteen orbital physics puzzles.">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/orbit.svg" type="image/svg+xml">
+    <link rel="preload" as="image" href="/art/orbital-labyrinth.webp">
     <title>Tilt World</title>
-    <style>
-      html, body {
-        margin: 0; padding: 0; height: 100%;
-        overflow: hidden; background: #0a0a14;
-        /* Lock all touch gestures so the page doesn't scroll/zoom while tilting. */
-        overscroll-behavior: none;
-        touch-action: none;
-        -webkit-user-select: none; user-select: none;
-        -webkit-tap-highlight-color: transparent;
-      }
-      #app { width: 100vw; height: 100vh; display: block; }
-      canvas { display: block; }
-    </style>
   </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+  <body><div id="app"></div><script type="module" src="/src/main.ts"></script></body>
 </html>

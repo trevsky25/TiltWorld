@@ -21,30 +21,15 @@ import { LevelManager } from '../levels/LevelManager';
 import { Level } from '../levels/Level';
 import { HUD } from '../ui/HUD';
 import { LevelComplete } from '../ui/LevelComplete';
-import { DevPanel } from '../ui/DevPanel';
-import { MainMenu } from '../ui/MainMenu';
-import { LevelSelect } from '../ui/LevelSelect';
+import type { DevPanel } from '../ui/DevPanel';
 import { PauseMenu } from '../ui/PauseMenu';
-import { SettingsPanel } from '../ui/SettingsPanel';
 
-export type GameState = 'menu' | 'playing' | 'paused' | 'complete';
-
-// Auto-resolves to 'tilt' on touch devices that have an accelerometer,
-// otherwise 'pointer' (mouse + touch screen position).
-const resolveInputMode = (mode: 'auto' | 'pointer' | 'tilt'): 'pointer' | 'tilt' => {
-  if (mode !== 'auto') return mode;
-  const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-  return isTouch ? 'tilt' : 'pointer';
-};
+export type GameState = 'menu' | 'playing' | 'paused' | 'fallen' | 'complete';
 
 export class Game {
   private renderer: Renderer;
   private post!: PostProcessing;
   private physics: PhysicsWorld;
-  private input: InputController;
-  private settings: Settings;
-  private progress: Progress;
-  private audio: AudioManager;
   private island!: Island;
   private marble!: Marble;
   private trail!: MarbleTrail;
@@ -55,11 +40,8 @@ export class Game {
 
   private hud: HUD;
   private overlay: LevelComplete;
-  private devPanel!: DevPanel;
-  private mainMenu!: MainMenu;
-  private levelSelect!: LevelSelect;
+  private devPanel?: Promise<DevPanel>;
   private pauseMenu!: PauseMenu;
-  private settingsPanel!: SettingsPanel;
 
   private padByHandle = new Map<number, Pad>();
   private collectibleByHandle = new Map<number, Collectible>();
@@ -72,302 +54,262 @@ export class Game {
   private velBuffer = new THREE.Vector3();
   private contactBuffer = new THREE.Vector3();
 
-  private cameraHome = new THREE.Vector3();
+  private padNormal = new THREE.Vector3();
+  private queuedPickups: Collectible[] = [];
+  private queuedPads: Pad[] = [];
   private shakeAmount = 0;
   private impactsThisFrame: { pos: THREE.Vector3; magnitude: number }[] = [];
 
   // State machine
   private state: GameState = 'menu';
-  private elapsed = 0;          // wall clock for animations
-  private levelStartTime = 0;   // performance.now() when level became playable
-  private levelTimeAccum = 0;   // seconds the player has actively spent on the level
+  private elapsed = 0;
   private lastTime = 0;
-  private running = false;
 
-  private constructor(container: HTMLElement, physics: PhysicsWorld) {
+  private constructor(
+    container: HTMLElement,
+    physics: PhysicsWorld,
+    private settings: Settings,
+    private progress: Progress,
+    private audio: AudioManager,
+    private input: InputController,
+    private onMenu: (page: 'home' | 'levels') => void,
+  ) {
     this.renderer = new Renderer(container);
     this.physics = physics;
-    this.settings = new Settings();
-    this.progress = new Progress();
-    this.audio = new AudioManager();
-    this.audio.setMuted(this.settings.data.audioMuted);
-    this.input = new InputController();
-    this.input.setSensitivity(this.settings.data.tiltSensitivity);
-    this.input.setMode(resolveInputMode(this.settings.data.inputMode));
-    this.settings.onChange((s) => {
-      this.input.setSensitivity(s.tiltSensitivity);
-      this.input.setMode(resolveInputMode(s.inputMode));
-      this.audio.setMuted(s.audioMuted);
-    });
-    this.hud = new HUD(container, { onMenu: () => this.pauseGame() });
-    this.overlay = new LevelComplete(container);
-    this.cameraHome.copy(this.renderer.camera.position);
+    this.hud = new HUD(container, { onMenu: () => this.pauseGame(), onReset: () => this.restartLevel() });
+    this.overlay = new LevelComplete(
+      container,
+      () => this.nextLevel(),
+      () => this.restartLevel(),
+    );
   }
 
-  static async start(container: HTMLElement): Promise<Game> {
+  static async start(
+    container: HTMLElement,
+    settings: Settings,
+    progress: Progress,
+    audio: AudioManager,
+    input: InputController,
+    onMenu: (page: 'home' | 'levels') => void,
+  ): Promise<Game> {
     const physics = await PhysicsWorld.create();
-    const game = new Game(container, physics);
+    const game = new Game(container, physics, settings, progress, audio, input, onMenu);
     game.island = new Island(game.renderer.scene, physics.world);
     game.marble = new Marble(game.renderer.scene, physics.world);
     game.trail = new MarbleTrail(game.renderer.scene);
     game.dust = new AmbientDust(game.renderer.scene);
     game.impacts = new ImpactFlash(game.renderer.scene);
-    game.post = new PostProcessing(
-      game.renderer.renderer, game.renderer.scene, game.renderer.camera,
-    );
+    game.post = new PostProcessing(game.renderer.renderer, game.renderer.scene, game.renderer.camera);
     game.levels = new LevelManager(game.island, physics.world);
-    game.devPanel = new DevPanel({
-      onMarbleChange: () => game.marble.applyTuning(),
-      onTiltChange: (roll, pitch) => game.input.setLimits(roll, pitch),
-    });
-    game.mainMenu = new MainMenu(container, {
-      onPlay: () => game.startLevel(game.progress.lastPlayedIndex),
-      onLevelSelect: () => game.openLevelSelect(),
-      onSettings: () => game.openSettings(),
-    });
-    game.levelSelect = new LevelSelect(container, game.levels, game.progress, {
-      onPickLevel: (i) => game.startLevel(i),
-      onBack: () => game.openMainMenu(),
-    });
     game.pauseMenu = new PauseMenu(container, {
       onResume: () => game.resumeFromPause(),
       onRestart: () => game.restartLevel(),
-      onLevelSelect: () => { game.pauseMenu.hide(); game.openLevelSelect(); },
-      onMainMenu: () => { game.pauseMenu.hide(); game.openMainMenu(); },
+      onLevelSelect: () => game.exit('levels'),
+      onMainMenu: () => game.exit('home'),
     });
-    game.settingsPanel = new SettingsPanel(container, game.settings, game.progress, {
-      onBack: () => game.openMainMenu(),
-    });
-
-    // Boot into the menu, with level 1 loaded as a calm backdrop scene.
-    game.levels.setIndex(0);
-    game.loadLevel(false);
-    game.openMainMenu();
     game.installKeyBindings();
     game.run();
     return game;
   }
 
-  // --- State transitions --------------------------------------------------
-
-  private openMainMenu(): void {
+  private exit(page: 'home' | 'levels'): void {
     this.state = 'menu';
+    this.input.setActive(false);
+    this.audio.setRollSpeed(0);
     this.hud.hide();
     this.overlay.hide();
     this.pauseMenu.hide();
-    this.levelSelect.hide();
-    this.settingsPanel.hide();
-    this.mainMenu.show();
+    this.onMenu(page);
   }
 
-  private openLevelSelect(): void {
-    this.state = 'menu';
-    this.mainMenu.hide();
-    this.settingsPanel.hide();
-    this.pauseMenu.hide();
-    this.levelSelect.show();
-  }
-
-  private openSettings(): void {
-    this.state = 'menu';
-    this.mainMenu.hide();
-    this.levelSelect.hide();
-    this.pauseMenu.hide();
-    this.settingsPanel.show();
-  }
-
-  private startLevel(index: number): void {
-    // Browsers require a user gesture to unlock the audio context.
-    this.audio.ensureStarted();
-
-    this.levels.setIndex(index);
-    this.progress.setLastPlayed(index);
-    this.loadLevel(true);
-    this.mainMenu.hide();
-    this.levelSelect.hide();
-    this.settingsPanel.hide();
-    this.pauseMenu.hide();
-    this.overlay.hide();
-    this.hud.show();
-    this.beginPlay();
+  startLevel(index: number): void {
+    const i = Math.min(this.progress.unlockedIndex, this.normalizeLevelIndex(index));
+    this.levels.setIndex(i);
+    this.restartLevel();
   }
 
   private restartLevel(): void {
-    this.loadLevel(true);
+    this.progress.setLastPlayed(this.levels.currentIndex);
+    this.level = this.levels.loadCurrent();
+    this.physics.reset();
+    this.elapsed = 0;
+    const limits = this.level.data.tiltLimits;
+    this.input.setLimits(
+      limits?.roll ?? Config.island.maxTiltRadians,
+      limits?.pitch ?? Config.island.maxTiltRadians,
+    );
+    this.renderer.frame(this.level.data);
+    this.hud.setLevel(this.levels.currentIndex, this.levels.total, this.level.name);
+    this.hud.setCollectibles(0, this.level.totalCollectibles);
+    this.padByHandle.clear();
+    this.collectibleByHandle.clear();
+    for (const p of this.level.pads) this.padByHandle.set(p.collider.handle, p);
+    for (const c of this.level.collectibles) this.collectibleByHandle.set(c.collider.handle, c);
+    const saved = this.progress.ghost(this.levels.currentIndex);
+    this.ghost = saved ? new GhostMarble(this.island, saved, Config.marble.radius) : null;
+    this.island.resetTilt();
+    this.island.animateAll(0);
+    this.island.syncPhysics(true);
+    this.respawnMarble();
+    this.resetRunTracking();
+    this.shakeAmount = 0;
+    this.hud.show();
     this.pauseMenu.hide();
     this.overlay.hide();
-    this.hud.show();
-    this.beginPlay();
+    this.resumePlay();
   }
 
-  private beginPlay(): void {
+  private resumePlay(): void {
+    this.input.setActive(true);
     this.state = 'playing';
-    this.levelTimeAccum = 0;
-    this.levelStartTime = performance.now();
+    this.lastTime = performance.now();
   }
 
   private pauseGame(): void {
     if (this.state !== 'playing') return;
-    // Roll the elapsed time into the accumulator and freeze.
-    this.levelTimeAccum += (performance.now() - this.levelStartTime) / 1000;
     this.state = 'paused';
+    this.input.setActive(false);
+    this.audio.setRollSpeed(0);
+    this.hud.hide();
     this.pauseMenu.show();
   }
 
   private resumeFromPause(): void {
     if (this.state !== 'paused') return;
     this.pauseMenu.hide();
-    this.state = 'playing';
-    this.levelStartTime = performance.now();
-  }
-
-  // --- Level lifecycle ----------------------------------------------------
-
-  private loadLevel(showHUD: boolean): void {
-    this.level = this.levels.loadCurrent();
-    const limits = this.level.data.tiltLimits;
-    this.input.setLimits(
-      limits?.roll ?? Config.island.maxTiltRadians,
-      limits?.pitch ?? Config.island.maxTiltRadians,
-    );
-    this.hud.setLevel(this.levels.currentIndex, this.levels.total, this.level.name);
-    this.hud.setCollectibles(0, this.level.totalCollectibles);
-    if (!showHUD) this.hud.hide();
-
-    this.padByHandle.clear();
-    this.collectibleByHandle.clear();
-    for (const p of this.level.pads) this.padByHandle.set(p.collider.handle, p);
-    for (const c of this.level.collectibles) this.collectibleByHandle.set(c.collider.handle, c);
-
-    // Spawn ghost from the saved best run for this level (if one exists).
-    // GhostMarble parents under island.group so island.clear() disposes it
-    // along with everything else next time we load a level.
-    this.ghost = null;
-    const savedGhost = this.progress.ghost(this.levels.currentIndex);
-    if (savedGhost) {
-      this.ghost = new GhostMarble(this.island, savedGhost, Config.marble.radius);
-      this.ghost.reset();
-    }
-    this.ghostRecorder.reset();
-
-    this.island.resetTilt();
-    this.respawnMarble();
-    this.trail.reset();
-    this.shakeAmount = 0;
-    this.renderer.camera.position.copy(this.cameraHome);
+    this.hud.show();
+    this.resumePlay();
   }
 
   private respawnMarble(): void {
     this.island.localToWorld(this.level.marbleStartLocal, this.respawnBuffer);
     this.marble.respawn(this.respawnBuffer);
     this.trail.reset();
+  }
+
+  private resetRunTracking(): void {
     this.ghostRecorder.reset();
     this.ghost?.reset();
   }
 
+  private normalizeLevelIndex(index: number): number {
+    if (!Number.isFinite(index)) return 0;
+    return Math.min(Math.max(Math.trunc(index), 0), this.levels.total - 1);
+  }
+
   private installKeyBindings(): void {
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) this.pauseGame();
+    });
     window.addEventListener('keydown', (e) => {
+      if (this.state === 'menu' || e.repeat || e.target instanceof HTMLInputElement) return;
       if (e.code === 'KeyG') {
-        this.devPanel.toggle();
+        this.devPanel ??= import('../ui/DevPanel').then(
+          ({ DevPanel }) =>
+            new DevPanel({
+              onMarbleChange: () => this.marble.applyTuning(),
+              onTiltChange: (roll, pitch) => this.input.setLimits(roll, pitch),
+            }),
+        );
+        void this.devPanel.then((panel) => panel.toggle());
         return;
       }
-      if (e.code === 'Escape') {
+      if (e.code === 'Space' && e.target instanceof HTMLButtonElement && this.state !== 'playing') return;
+      if (e.code === 'Escape' || e.code === 'Space') {
+        e.preventDefault();
         if (this.state === 'playing') this.pauseGame();
         else if (this.state === 'paused') this.resumeFromPause();
-        return;
-      }
-      if (this.state === 'playing') {
-        if (e.code === 'KeyR') this.restartLevel();
-      } else if (this.state === 'complete') {
-        if (e.code === 'Space') {
-          e.preventDefault();
-          if (this.levels.isLast) {
-            this.openMainMenu();
-          } else {
-            this.levels.advance();
-            this.startLevel(this.levels.currentIndex);
-          }
-        }
-      }
+        else if (e.code === 'Space') this.nextLevel();
+      } else if (e.code === 'KeyR' && (this.state === 'playing' || this.state === 'fallen'))
+        this.restartLevel();
     });
   }
 
-  // --- Main loop ----------------------------------------------------------
+  private nextLevel(): void {
+    if (this.state !== 'complete') return;
+    if (this.levels.isLast) this.exit('home');
+    else this.startLevel(this.levels.currentIndex + 1);
+  }
 
   private run(): void {
-    this.running = true;
     this.lastTime = performance.now();
     const loop = (now: number) => {
-      if (!this.running) return;
-      const dt = Math.min(0.1, (now - this.lastTime) / 1000);
+      const dt = Math.min(0.1, Math.max(0, (now - this.lastTime) / 1000));
       this.lastTime = now;
-      this.elapsed += dt;
-      this.tick(dt);
+      if (this.state === 'playing') {
+        this.tickPlaying(dt);
+        this.dust.update(dt);
+        this.impacts.update(dt, this.renderer.camera);
+        this.post.render();
+      }
       requestAnimationFrame(loop);
     };
     requestAnimationFrame(loop);
   }
 
-  private tick(dt: number): void {
-    // Visual-only systems run in every state so the menu has a live backdrop.
-    this.island.animateAll(this.elapsed);
-    this.dust.update(dt);
-    this.level.goal.animate(this.elapsed);
-    this.impacts.update(dt, this.renderer.camera);
-
-    if (this.state === 'playing') {
-      this.tickPlaying(dt);
-    } else {
-      // Sync the marble mesh to wherever physics last left it (no further sim).
-      this.marble.sync(0);
-      this.applyCameraShake(dt);
-    }
-
-    this.post.render();
-  }
-
   private tickPlaying(dt: number): void {
-    this.island.updateTilt(this.input.targetRoll, this.input.targetPitch, dt);
-
+    const step = this.physics.fixedTimestep;
     this.impactsThisFrame.length = 0;
     const alpha = this.physics.step(dt, {
-      beforeStep: () => this.island.syncPhysics(),
-      afterStep: (eventQueue) => {
+      beforeStep: () => {
+        this.elapsed += step;
+        this.island.animateAll(this.elapsed);
+        this.island.updateTilt(this.input.targetRoll, this.input.targetPitch, step);
+        this.island.syncPhysics();
+      },
+      afterStep: (queue) => {
         this.marble.snapshotTransforms();
-        this.drainEvents(eventQueue);
+        this.marble.updateContact(this.physics.world);
+        this.drainEvents(queue);
+        for (const p of this.queuedPads) this.applyPadJump(p);
+        for (const c of this.queuedPickups) this.collect(c);
+        this.queuedPads.length = this.queuedPickups.length = 0;
+        this.marble.worldPosition(this.marblePosBuffer);
+        this.ghostRecorder.update(step, this.marblePosBuffer, this.island);
+        if (this.level.goal.contains(this.marblePosBuffer, this.island)) {
+          this.completeLevel();
+          return false;
+        }
+        if (this.marblePosBuffer.y < Config.marble.fallY) {
+          this.input.center();
+          if (this.settings.data.autoRestartOnFall) this.respawnMarble();
+          else {
+            this.state = 'fallen';
+            this.input.setActive(false);
+            this.audio.setRollSpeed(0);
+            this.hud.hide();
+            this.pauseMenu.show(true);
+          }
+        }
+        return this.state === 'playing';
       },
     });
-
-    this.marble.sync(alpha);
-
-    this.marble.worldPosition(this.marblePosBuffer);
+    const blend = this.state === 'playing' ? alpha : 1;
+    const renderTime = Math.max(0, this.elapsed - (1 - blend) * step);
+    this.island.animateAll(renderTime);
+    this.island.sync(blend);
+    this.marble.sync(blend);
+    this.level.goal.animate(renderTime);
+    this.ghost?.update(renderTime);
     this.marble.linearVelocity(this.velBuffer);
     const speed = this.velBuffer.length();
-    this.trail.update(this.marblePosBuffer, speed, dt);
-    this.audio.setRollSpeed(speed);
-
-    this.ghostRecorder.update(dt, this.marblePosBuffer, this.island);
-    if (this.ghost) this.ghost.update(this.ghostRecorder.currentTime);
-
+    this.trail.update(this.marble.mesh.position, speed, dt);
+    if (this.state === 'playing') this.audio.setRollSpeed(this.marble.grounded ? speed : 0);
+    this.hud.setTime(this.elapsed);
     this.processImpacts();
     this.applyCameraShake(dt);
-
-    if (this.marblePosBuffer.y < Config.marble.fallY) {
-      if (this.settings.data.autoRestartOnFall) this.respawnMarble();
-    } else if (this.level.goal.contains(this.marblePosBuffer, this.island)) {
-      this.completeLevel();
-    }
   }
 
   private completeLevel(): void {
     if (this.state !== 'playing') return;
     this.state = 'complete';
-    this.levelTimeAccum += (performance.now() - this.levelStartTime) / 1000;
-    const time = this.levelTimeAccum;
-
+    this.input.setActive(false);
+    const time = this.elapsed;
     const idx = this.levels.currentIndex;
     const result = this.progress.recordTime(idx, time);
-    this.progress.unlock(Math.min(idx + 1, this.levels.total - 1));
+    const next = Math.min(idx + 1, this.levels.total - 1);
+    this.progress.unlock(next);
+    this.progress.setLastPlayed(next);
     if (result.isBest) {
       // Persist this run as the new ghost so future attempts race against it.
       this.progress.saveGhost(idx, this.ghostRecorder.finish());
@@ -376,15 +318,8 @@ export class Game {
     this.shakeAmount = Math.max(this.shakeAmount, 0.04);
     this.audio.setRollSpeed(0);
     this.audio.playWin();
-    const subtitle = this.levels.isLast
-      ? 'Campaign complete — press SPACE for menu'
-      : 'Press SPACE for next level';
-    this.overlay.show({
-      time,
-      previousBest: result.previousBest,
-      isNewBest: result.isBest,
-      subtitle,
-    });
+    this.hud.hide();
+    this.overlay.show(this.level.name, time, result.previousBest, result.isBest, this.levels.isLast);
   }
 
   // --- Sensor + impact event handling -------------------------------------
@@ -410,16 +345,25 @@ export class Game {
       if (other === -1) return;
 
       const pad = this.padByHandle.get(other);
-      if (pad) { this.applyPadJump(pad); return; }
+      if (pad) {
+        this.queuedPads.push(pad);
+        return;
+      }
 
       const collectible = this.collectibleByHandle.get(other);
-      if (collectible) { this.collect(collectible); return; }
+      if (collectible) {
+        this.queuedPickups.push(collectible);
+        return;
+      }
     });
   }
 
   private applyPadJump(pad: Pad): void {
     const v = this.marble.body.linvel();
-    this.marble.body.setLinvel({ x: v.x, y: pad.jumpStrength, z: v.z }, true);
+    this.padNormal.set(0, 1, 0).applyQuaternion(pad.body.rotation());
+    const velocity = this.velBuffer.set(v.x, v.y, v.z);
+    velocity.addScaledVector(this.padNormal, pad.jumpStrength - velocity.dot(this.padNormal));
+    this.marble.body.setLinvel(velocity, true);
     pad.pulse();
     this.audio.playPad();
   }
@@ -442,10 +386,7 @@ export class Game {
       if (!maxImpact || i.magnitude > maxImpact.magnitude) maxImpact = i;
     }
     const cfg = Config.impact;
-    this.shakeAmount = Math.min(
-      cfg.shakeMax,
-      this.shakeAmount + totalForce * cfg.shakePerForce,
-    );
+    this.shakeAmount = Math.min(cfg.shakeMax, this.shakeAmount + totalForce * cfg.shakePerForce);
     if (maxImpact && maxImpact.magnitude >= cfg.flashThreshold) {
       this.impacts.spawn(maxImpact.pos, maxImpact.magnitude * cfg.flashScale);
       this.audio.playImpact(maxImpact.magnitude);
@@ -455,12 +396,12 @@ export class Game {
   private applyCameraShake(dt: number): void {
     const cam = this.renderer.camera;
     if (this.shakeAmount > 0.001) {
-      cam.position.x = this.cameraHome.x + (Math.random() - 0.5) * this.shakeAmount;
-      cam.position.y = this.cameraHome.y + (Math.random() - 0.5) * this.shakeAmount;
-      cam.position.z = this.cameraHome.z + (Math.random() - 0.5) * this.shakeAmount;
+      cam.position.x = this.renderer.home.x + (Math.random() - 0.5) * this.shakeAmount;
+      cam.position.y = this.renderer.home.y + (Math.random() - 0.5) * this.shakeAmount;
+      cam.position.z = this.renderer.home.z + (Math.random() - 0.5) * this.shakeAmount;
       this.shakeAmount *= Math.pow(0.0001, dt);
     } else {
-      cam.position.copy(this.cameraHome);
+      cam.position.copy(this.renderer.home);
     }
   }
 }

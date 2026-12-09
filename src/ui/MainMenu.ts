@@ -1,43 +1,138 @@
-import { injectMenuStyles } from './menuStyles';
+import { icon } from './icons';
+import { Progress, formatTime } from '../core/Progress';
+import { Settings } from '../core/Settings';
+import { campaign } from '../levels/campaign';
+import { LevelSelect } from './LevelSelect';
+import { SettingsPanel } from './SettingsPanel';
 
-export interface MainMenuCallbacks {
-  onPlay: () => void;
-  onLevelSelect: () => void;
-  onSettings: () => void;
-}
+type Page = 'home' | 'levels' | 'settings';
+const digits = (n: number) => String(n).padStart(2, '0');
 
-// Title screen. Renders on top of the live scene so the island remains a
-// calm backdrop behind the menu.
 export class MainMenu {
-  private el: HTMLDivElement;
+  private el = document.createElement('main');
+  private home: HTMLElement;
+  private select: LevelSelect;
+  private options: SettingsPanel;
+  private guide: HTMLDialogElement;
+  private mute: HTMLButtonElement;
+  private play: HTMLButtonElement;
 
-  constructor(parent: HTMLElement, cb: MainMenuCallbacks) {
-    injectMenuStyles();
-
-    this.el = document.createElement('div');
-    this.el.className = 'tw-screen';
+  constructor(
+    parent: HTMLElement,
+    private progress: Progress,
+    settings: Settings,
+    onPlay: (index: number) => void,
+  ) {
+    this.el.className = 'lobby';
     this.el.innerHTML = `
-      <div class="tw-screen-inner">
-        <div class="tw-screen-title">TILT WORLD</div>
-        <div class="tw-screen-subtitle">Roll the marble. Tilt the world.</div>
-        <div class="tw-buttons">
-          <button class="tw-btn tw-btn-primary" data-act="play">Play</button>
-          <button class="tw-btn" data-act="select">Level Select</button>
-          <button class="tw-btn" data-act="settings">Settings</button>
+      <header class="masthead">
+        <button class="wordmark" data-page="home" aria-label="Tilt World home">${icon('orbit')} TILT WORLD</button>
+        <nav aria-label="Main navigation">
+          <button data-page="home">Overview</button><button data-page="levels">Level select</button><button data-page="settings">Settings</button>
+        </nav>
+        <div class="tools"><button class="sound" aria-label="Mute sound"></button><span class="tool-divider"></span><button class="icon-button fullscreen" aria-label="Enter fullscreen" title="Fullscreen">${icon('expand')}</button></div>
+      </header>
+      <section class="home">
+        <div class="hero">
+          <div class="hero-art" role="img" aria-label="A chrome marble on a floating lunar labyrinth above a violet nebula"></div>
+          <div class="hero-copy">
+            <div class="eyebrow hero-kicker"><i></i> Orbital physics puzzler</div>
+            <h1><span>TILT</span><span>WORLD</span></h1>
+            <p>Tilt the island. Guide the marble.<br>Master gravity across ${campaign.length} floating worlds.</p>
+            <div class="hero-actions"><button class="action primary" data-play>${icon('play')}<span>Start game</span></button><button class="action secondary" data-guide>${icon('help')}How to play</button></div>
+            <div class="load-status" role="status"></div>
+          </div>
         </div>
-      </div>
-    `;
-    parent.appendChild(this.el);
-
-    this.el.querySelector<HTMLButtonElement>('[data-act="play"]')!
-      .addEventListener('click', cb.onPlay);
-    this.el.querySelector<HTMLButtonElement>('[data-act="select"]')!
-      .addEventListener('click', cb.onLevelSelect);
-    this.el.querySelector<HTMLButtonElement>('[data-act="settings"]')!
-      .addEventListener('click', cb.onSettings);
+        <div class="telemetry">
+          <section><div class="stat-icon">${icon('layers')}</div><div class="stat-copy"><div class="eyebrow">Campaign progress</div><div class="stat-value"><b data-cleared></b><small> / ${digits(campaign.length)} levels</small></div><div class="segments"></div></div></section>
+          <section><div class="stat-icon">${icon('flag')}</div><div class="stat-copy"><div class="eyebrow">Current level</div><div class="stat-value"><small class="level-index"></small> <b data-current></b></div></div></section>
+          <section><div class="stat-icon">${icon('clock')}</div><div class="stat-copy"><div class="eyebrow">Personal best</div><div class="stat-value" data-best></div></div></section>
+        </div>
+        <footer><div class="shortcuts"><span>${icon('mouse')}<span class="desktop-hint">Mouse to tilt</span><span class="touch-hint">Touch to tilt</span></span><span><kbd>R</kbd> Restart</span><span><kbd>Esc</kbd> Pause</span></div><span class="save-note"><i></i> Local save</span></footer>
+      </section>`;
+    parent.append(this.el);
+    this.home = this.el.querySelector('.home')!;
+    this.play = this.el.querySelector('[data-play]')!;
+    this.mute = this.el.querySelector('.sound')!;
+    this.select = new LevelSelect(this.el, progress, onPlay);
+    this.options = new SettingsPanel(this.el, settings, progress);
+    this.guide = document.createElement('dialog');
+    this.guide.className = 'guide panel';
+    this.guide.setAttribute('aria-labelledby', 'help-title');
+    this.guide.innerHTML = `<button class="icon-button dialog-close" aria-label="Close instructions">${icon('close')}</button>
+      <div class="eyebrow">Controls</div><h2 id="help-title">How to play</h2>
+      <div class="guide-row">${icon('mouse')}<div><strong>Tilt the island</strong><p>Move your pointer or touch the screen to lower that edge. Return to the center to level the island. Arrow keys also tilt. On supported phones, lean the device to steer.</p></div></div>
+      <div class="guide-row">${icon('target')}<div><strong>Find the gold ring</strong><p>Roll into the cup to finish. On gem levels, collect every crystal to light the ring.</p></div></div>
+      <div class="guide-row">${icon('keys')}<div><strong>Take another run</strong><p>Press R to restart. Space or Esc pauses the game.</p></div></div>
+      <button class="action primary guide-done">Got it ${icon('check')}</button>`;
+    parent.append(this.guide);
+    this.guide.querySelectorAll('button').forEach((b) => (b.onclick = () => this.guide.close()));
+    this.guide.onclick = (e) => {
+      if (e.target === this.guide) this.guide.close();
+    };
+    this.el.querySelector<HTMLButtonElement>('[data-guide]')!.onclick = () => this.guide.showModal();
+    this.el.querySelectorAll<HTMLButtonElement>('[data-page]').forEach((b) => {
+      b.onclick = () => this.show(b.dataset.page as Page);
+    });
+    this.play.onclick = () => onPlay(this.currentIndex);
+    this.mute.onclick = () => settings.set('audioMuted', !settings.data.audioMuted);
+    const syncAudio = () => {
+      const muted = settings.data.audioMuted;
+      this.mute.innerHTML = icon(muted ? 'mute' : 'sound') + `<span>Sound ${muted ? 'off' : 'on'}</span>`;
+      this.mute.setAttribute('aria-label', muted ? 'Turn sound on' : 'Mute sound');
+      this.mute.setAttribute('aria-pressed', String(!muted));
+    };
+    settings.onChange(syncAudio);
+    syncAudio();
+    const full = this.el.querySelector<HTMLButtonElement>('.fullscreen')!;
+    full.hidden = !document.fullscreenEnabled;
+    full.onclick = async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else await document.documentElement.requestFullscreen();
+      } catch {
+        this.status('Fullscreen is unavailable in this window.');
+      }
+    };
+    document.addEventListener('fullscreenchange', () =>
+      full.setAttribute('aria-label', document.fullscreenElement ? 'Exit fullscreen' : 'Enter fullscreen'),
+    );
+    this.show();
   }
 
-  show(): void { this.el.classList.add('tw-screen-visible'); }
-  hide(): void { this.el.classList.remove('tw-screen-visible'); }
-  get visible(): boolean { return this.el.classList.contains('tw-screen-visible'); }
+  private get currentIndex(): number {
+    return Math.min(this.progress.lastPlayedIndex, this.progress.unlockedIndex, campaign.length - 1);
+  }
+
+  show(page: Page = 'home'): void {
+    this.el.hidden = false;
+    this.home.hidden = page !== 'home';
+    this.select.show(page === 'levels');
+    this.options.show(page === 'settings');
+    this.el.querySelectorAll<HTMLButtonElement>('nav button').forEach((b) => {
+      if (b.dataset.page === page) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+    const done = campaign.filter((_, i) => this.progress.bestTime(i) !== null).length;
+    this.el.querySelector('[data-cleared]')!.textContent = digits(done);
+    this.el.querySelector('.segments')!.innerHTML = campaign
+      .map((_, i) => `<i class="${this.progress.bestTime(i) !== null ? 'filled' : ''}"></i>`)
+      .join('');
+    this.el.querySelector('.level-index')!.textContent = digits(this.currentIndex + 1) + ' /';
+    this.el.querySelector('[data-current]')!.textContent = campaign[this.currentIndex].name;
+    const best = this.progress.bestTime(this.currentIndex);
+    this.el.querySelector('[data-best]')!.textContent = best === null ? '—' : formatTime(best);
+    this.play.querySelector('span')!.textContent = done > 0 ? 'Continue game' : 'Start game';
+    this.status('');
+  }
+
+  status(message: string): void {
+    this.el.querySelector('.load-status')!.textContent = message;
+  }
+  busy(value: boolean): void {
+    this.el.inert = value;
+  }
+  hide(): void {
+    this.el.hidden = true;
+  }
 }

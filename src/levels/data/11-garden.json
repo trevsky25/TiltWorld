@@ -3,7 +3,7 @@
   "marbleStart": [-4, 0.85, 0],
   "goal": {
     "position": [4, 0, 0],
-    "size": [2.5, 0.5, 2.5],
+    "size": [2.5, 0.5, 4],
     "holeRadius": 0.5
   },
   "blocks": [
@@ -11,16 +11,15 @@
     {
       "type": "platform",
       "position": [0, 0, 1.5],
-      "size": [1.5, 0.5, 1.5],
-      "motion": { "kind": "oscillate", "axis": [1, 0, 0], "amplitude": 1.6, "frequency": 0.28, "phase": 0 }
+      "size": [2.2, 0.5, 1.7],
+      "motion": { "kind": "oscillate", "axis": [1, 0, 0], "amplitude": 1.82, "frequency": 0.15, "phase": 0 }
     },
     {
       "type": "platform",
       "position": [0, 0, -1.5],
-      "size": [1.5, 0.5, 1.5],
-      "motion": { "kind": "oscillate", "axis": [1, 0, 0], "amplitude": 1.6, "frequency": 0.28, "phase": 3.14 }
+      "size": [2.2, 0.5, 1.7],
+      "motion": { "kind": "oscillate", "axis": [1, 0, 0], "amplitude": 1.82, "frequency": 0.15, "phase": 3.14 }
     },
-    { "type": "platform", "position": [4, 0, 0], "size": [2.5, 0.5, 4] },
 
     { "type": "wall", "position": [-4, 0.55,  2.1], "size": [2.5, 0.6, 0.2] },
     { "type": "wall", "position": [-4, 0.55, -2.1], "size": [2.5, 0.6, 0.2] },
@@ -31,9 +30,9 @@
     { "type": "wall", "position": [5.3, 0.55, 0],  "size": [0.2, 0.6, 4] }
   ],
   "collectibles": [
-    { "position": [-4, 0.85, 1.2] },
-    { "position": [-4, 0.85, -1.2] },
-    { "position": [4, 0.85, 1.2] },
-    { "position": [4, 0.85, -1.2] }
+    { "position": [-4, 0.7, 1.2] },
+    { "position": [-4, 0.7, -1.2] },
+    { "position": [4, 0.7, 1.2] },
+    { "position": [4, 0.7, -1.2] }
   ]
 }

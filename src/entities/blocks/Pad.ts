@@ -1,5 +1,7 @@
+import { rotationAngle } from '../../utils/math';
 import * as THREE from 'three';
 import RAPIER from '@dimforge/rapier3d-compat';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { Animatable, Island } from '../Island';
 import { BlockMotion } from '../../levels/types';
 
@@ -22,20 +24,25 @@ export class Pad implements Animatable {
   private mat: THREE.MeshStandardMaterial;
 
   private motion?: BlockMotion;
+  private clock = 0;
+  private lastPulse = -Infinity;
+  private baseQuat = new THREE.Quaternion();
+  private turn = new THREE.Quaternion();
   private basePos = new THREE.Vector3();
   private motionAxis = new THREE.Vector3();
 
   constructor(island: Island, world: RAPIER.World, opts: PadOptions) {
     this.jumpStrength = opts.jumpStrength ?? 9;
 
-    const geom = new THREE.BoxGeometry(opts.size.x, opts.size.y, opts.size.z);
+    const bevel = Math.min(0.08, opts.size.x * 0.18, opts.size.y * 0.32, opts.size.z * 0.18);
+    const geom = new RoundedBoxGeometry(opts.size.x, opts.size.y, opts.size.z, 3, bevel);
     this.mat = new THREE.MeshStandardMaterial({
       color: 0xd9a258,
       emissive: 0xff7a20,
-      emissiveIntensity: 0.35,
-      roughness: 0.75,
-      metalness: 0.05,
-      envMapIntensity: 0.25,
+      emissiveIntensity: 0.22,
+      roughness: 0.84,
+      metalness: 0.02,
+      envMapIntensity: 0.14,
     });
     this.mesh = new THREE.Mesh(geom, this.mat);
     this.mesh.position.set(opts.position.x, opts.position.y, opts.position.z);
@@ -46,6 +53,7 @@ export class Pad implements Animatable {
     this.mesh.castShadow = true;
     this.mesh.receiveShadow = true;
     this.basePos.copy(this.mesh.position);
+    this.baseQuat.copy(this.mesh.quaternion);
 
     const bodyDesc = RAPIER.RigidBodyDesc.kinematicPositionBased();
     this.body = world.createRigidBody(bodyDesc);
@@ -71,11 +79,16 @@ export class Pad implements Animatable {
 
   // Brief flash to confirm the launch fired (subtle, decays quickly).
   pulse(): void {
-    this.mat.emissiveIntensity = 1.1;
+    this.lastPulse = this.clock;
   }
 
   animate(time: number): void {
-    if (this.motion?.kind === 'oscillate') {
+    this.clock = time;
+    if (this.motion?.kind === 'rotate') {
+      const phase = time * this.motion.frequency * Math.PI * 2 + (this.motion.phase ?? 0);
+      this.turn.setFromAxisAngle(this.motionAxis, rotationAngle(phase, this.motion.dockingStops));
+      this.mesh.quaternion.copy(this.baseQuat).multiply(this.turn);
+    } else if (this.motion) {
       const m = this.motion;
       const t = time * m.frequency * Math.PI * 2 + (m.phase ?? 0);
       const offset = Math.sin(t) * (m.amplitude ?? 1);
@@ -86,6 +99,6 @@ export class Pad implements Animatable {
       );
     }
     // Decay the launch flash back toward the subtle base intensity.
-    this.mat.emissiveIntensity += (0.35 - this.mat.emissiveIntensity) * 0.12;
+    this.mat.emissiveIntensity = 0.22 + 0.88 * Math.exp(-Math.max(0, time - this.lastPulse) * 12);
   }
 }

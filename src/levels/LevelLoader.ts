@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import RAPIER from '@dimforge/rapier3d-compat';
+import { addStartInlay } from '../entities/LunarSurface';
 import { Island } from '../entities/Island';
 import { Goal } from '../entities/Goal';
 import { Collectible } from '../entities/Collectible';
@@ -38,6 +39,11 @@ export function loadLevel(island: Island, world: RAPIER.World, data: LevelData):
   goal.setArmed(collectibles.length === 0);
 
   const [mx, my, mz] = data.marbleStart;
+  const startSlab = data.blocks.find(b => b.type === 'platform' && !b.motion && !b.rotation
+    && Math.abs(mx - b.position[0]) <= b.size[0]/2 && Math.abs(mz - b.position[2]) <= b.size[2]/2
+    && b.position[1]+b.size[1]/2 < my);
+  if (startSlab) addStartInlay(island.group, mx, startSlab.position[1] + startSlab.size[1]/2, mz,
+    -Math.atan2(data.goal.position[2]-mz, data.goal.position[0]-mx));
   return new Level(
     data,
     goal,
@@ -61,6 +67,7 @@ function instantiateBlock(
   }
 
   let opts: BoxBlockOptions = {
+    surface: b.surface,
     position: v(b.position),
     size: v(b.size),
   };
@@ -85,12 +92,12 @@ function surfacePreset(surface?: Surface): Partial<BoxBlockOptions> {
   switch (surface) {
     case 'ice':
       return {
-        color: 0xb8e0ff,
+        color: 0x9fc7de,
         friction: 0.04,
         restitution: 0.0,
-        roughness: 0.18,
-        metalness: 0.45,
-        envMapIntensity: 1.1,
+        roughness: 0.46,
+        metalness: 0.12,
+        envMapIntensity: 0.36,
       };
     case 'sticky':
       return {
@@ -99,7 +106,7 @@ function surfacePreset(surface?: Surface): Partial<BoxBlockOptions> {
         restitution: 0.0,
         roughness: 1.0,
         metalness: 0.0,
-        envMapIntensity: 0.2,
+        envMapIntensity: 0.12,
       };
     default:
       return {};

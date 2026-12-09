@@ -3,7 +3,7 @@
 export const Config = {
   physics: {
     gravity: { x: 0, y: -9.81, z: 0 },
-    fixedTimestep: 1 / 120,    // 120 Hz — smoother contact, less tunneling
+    fixedTimestep: 1 / 60,     // fixed simulation rate, independent of rendering
     maxSubSteps: 6,            // a bit more headroom at higher tick rate
   },
   marble: {
@@ -13,6 +13,9 @@ export const Config = {
     restitution: 0.18,
     linearDamping: 0.18,
     angularDamping: 0.08,      // lower → marble keeps rolling more naturally
+    stickyLinearDamping: 1.85,
+    stickyAngularDamping: 1.6,
+    iceDamping: 0.025,
     startPosition: { x: -3, y: 0.8, z: 0 },
     fallY: -8,
   },
@@ -21,12 +24,16 @@ export const Config = {
     friction: 0.6,
     restitution: 0.1,
     maxTiltRadians: Math.PI / 6,
-    tiltSmoothing: 0.001,
+    tiltSmoothing: 0.0001,
+    maxAcceleration: 1.95, // radians per second squared
+    maxAngularSpeed: 0.9,
   },
   camera: {
-    position: { x: 0, y: 12, z: 12 },
+    heading: Math.PI / 8,
+    elevation: Math.PI / 4.5,
+    framing: 1.25,
     lookAt: { x: 0, y: 0, z: 0 },
-    fov: 45,
+    fov: 37,
     near: 0.1,
     far: 200,
   },

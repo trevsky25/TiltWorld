@@ -15,6 +15,7 @@ export interface BlockMotion {
   axis: Vec3;          // unit direction (oscillate) / rotation axis
   amplitude?: number;  // distance for oscillate (units)
   frequency: number;   // Hz
+  dockingStops?: number;  // equally spaced headings where the rotor slows for boarding
   phase?: number;      // radians
 }
 

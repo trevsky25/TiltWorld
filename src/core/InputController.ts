@@ -1,115 +1,110 @@
 import { Config } from './Config';
 import { clamp } from '../utils/math';
-import { InputMode } from './Settings';
+import type { InputMode } from './Settings';
 
-// Mouse / touch / device-orientation -> target tilt (roll around Z, pitch
-// around X), in radians. Pointer modes (mouse + touch) map screen position
-// to tilt amount; tilt mode reads the device's accelerometer.
 export class InputController {
   targetRoll = 0;
   targetPitch = 0;
   private maxRoll = Config.island.maxTiltRadians;
   private maxPitch = Config.island.maxTiltRadians;
-  private sensitivity = 1.0;
+  private sensitivity = 1;
+  private active = false;
+  private keys = new Set<string>();
+  private listening = false;
+  private calibrated = false;
+  private beta = 0;
+  private gamma = 0;
   private mode: InputMode = 'auto';
-  private orientationCalibrated = false;
-  private orientationOffsetBeta = 0;
-  private orientationOffsetGamma = 0;
-  private orientationActive = false;
 
   constructor() {
-    window.addEventListener('mousemove', (e) => this.onPointer(e.clientX, e.clientY));
-    window.addEventListener('mouseleave', () => this.zero());
-    window.addEventListener('touchstart', (e) => this.onTouch(e), { passive: true });
-    window.addEventListener('touchmove',  (e) => this.onTouch(e), { passive: true });
-    window.addEventListener('touchend',   () => this.zero());
-    window.addEventListener('touchcancel',() => this.zero());
+    const pointer = (e: PointerEvent) => {
+      if (!this.active || (e.target instanceof Element && e.target.closest('button, input, select'))) return;
+      if (this.mode !== 'pointer' && this.calibrated && e.pointerType !== 'mouse') return;
+      this.setAxes((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1);
+    };
+    window.addEventListener('pointermove', pointer);
+    window.addEventListener('pointerdown', pointer);
+    window.addEventListener('pointerup', (e) => {
+      if (e.pointerType !== 'mouse') this.center();
+    });
+    window.addEventListener('pointercancel', () => this.center());
+    document.addEventListener('pointerleave', () => this.center());
+    const key = (e: KeyboardEvent) => {
+      if (!this.active || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;
+      e.preventDefault();
+      if (e.type === 'keydown') this.keys.add(e.key);
+      else this.keys.delete(e.key);
+      this.setAxes(
+        Number(this.keys.has('ArrowRight')) - Number(this.keys.has('ArrowLeft')),
+        Number(this.keys.has('ArrowDown')) - Number(this.keys.has('ArrowUp')),
+      );
+    };
+    window.addEventListener('keydown', key);
+    window.addEventListener('keyup', key);
   }
 
+  setActive(value: boolean): void {
+    this.active = value;
+    this.center();
+    this.calibrated = false;
+  }
   setLimits(roll: number, pitch: number): void {
     this.maxRoll = roll;
     this.maxPitch = pitch;
   }
+  setSensitivity(value: number): void {
+    this.sensitivity = value;
+  }
+  center(): void {
+    this.targetRoll = this.targetPitch = 0;
+    this.keys.clear();
+  }
 
-  setSensitivity(s: number): void { this.sensitivity = s; }
+  private setAxes(x: number, y: number): void {
+    // Transform the screen-space slope into board axes for the fixed camera heading.
+    const yaw = Config.camera.heading;
+    const right = x * Math.cos(yaw) + y * Math.sin(yaw);
+    const near = y * Math.cos(yaw) - x * Math.sin(yaw);
+    this.targetRoll = -clamp(right * this.sensitivity, -1, 1) * this.maxRoll;
+    this.targetPitch = clamp(near * this.sensitivity, -1, 1) * this.maxPitch;
+  }
 
-  // Switch between input modes. 'tilt' attempts to attach the
-  // DeviceOrientation listener (and asks permission on iOS).
-  async setMode(mode: InputMode): Promise<void> {
+  setMode(mode: InputMode): void {
     this.mode = mode;
-    if (this.useTilt()) {
-      await this.enableOrientation();
-    } else {
-      this.disableOrientation();
+    if (mode === 'pointer' && this.listening) {
+      window.removeEventListener('deviceorientation', this.orientation);
+      this.listening = false;
+    }
+    this.calibrated = false;
+  }
+
+  // Call from a player gesture. Touch remains usable on devices without motion data.
+  async enableOrientation(): Promise<void> {
+    if (this.mode === 'pointer' || this.listening || !('DeviceOrientationEvent' in window)) return;
+    if (this.mode === 'auto' && navigator.maxTouchPoints === 0) return;
+    const ctor = window.DeviceOrientationEvent as typeof DeviceOrientationEvent & {
+      requestPermission?: () => Promise<string>;
+    };
+    try {
+      if (ctor.requestPermission && (await ctor.requestPermission()) !== 'granted') return;
+      if ((this.mode as InputMode) === 'pointer') return;
+      window.addEventListener('deviceorientation', this.orientation);
+      this.listening = true;
+    } catch {
+      /* Pointer input remains active. */
     }
   }
 
-  // True if the resolved input mode uses the accelerometer.
-  private useTilt(): boolean {
-    if (this.mode === 'tilt') return true;
-    return false;
-  }
-
-  recalibrateOrientation(): void { this.orientationCalibrated = false; }
-
-  private async enableOrientation(): Promise<void> {
-    if (this.orientationActive) return;
-    type IOSPermission = { requestPermission?: () => Promise<'granted' | 'denied'> };
-    const ctor = (window as unknown as { DeviceOrientationEvent?: IOSPermission }).DeviceOrientationEvent;
-    if (ctor && typeof ctor.requestPermission === 'function') {
-      try {
-        const result = await ctor.requestPermission();
-        if (result !== 'granted') return;
-      } catch {
-        return;
-      }
+  private orientation = (e: DeviceOrientationEvent): void => {
+    if (!this.active || e.beta === null || e.gamma === null) return;
+    if (!this.calibrated) {
+      this.beta = e.beta;
+      this.gamma = e.gamma;
+      this.calibrated = true;
     }
-    window.addEventListener('deviceorientation', this.handleOrientation);
-    this.orientationActive = true;
-    this.orientationCalibrated = false;
-  }
-
-  private disableOrientation(): void {
-    if (!this.orientationActive) return;
-    window.removeEventListener('deviceorientation', this.handleOrientation);
-    this.orientationActive = false;
-  }
-
-  private handleOrientation = (e: DeviceOrientationEvent): void => {
-    if (e.beta == null || e.gamma == null) return;
-    if (!this.orientationCalibrated) {
-      this.orientationOffsetBeta = e.beta;
-      this.orientationOffsetGamma = e.gamma;
-      this.orientationCalibrated = true;
-      return;
-    }
-    // beta = front/back, gamma = left/right (degrees). Normalize against
-    // the angle the user was holding the device when calibration captured.
-    const dBeta = (e.beta - this.orientationOffsetBeta) / 30;   // ~30° = full
-    const dGamma = (e.gamma - this.orientationOffsetGamma) / 30;
-    this.targetRoll = clamp(-dGamma * this.sensitivity, -1, 1) * this.maxRoll;
-    this.targetPitch = clamp(dBeta * this.sensitivity, -1, 1) * this.maxPitch;
+    const angle = ((screen.orientation?.angle ?? 0) * Math.PI) / 180;
+    const x = (e.gamma - this.gamma) / 30,
+      y = (e.beta - this.beta) / 30;
+    this.setAxes(x * Math.cos(angle) + y * Math.sin(angle), y * Math.cos(angle) - x * Math.sin(angle));
   };
-
-  private onPointer(x: number, y: number): void {
-    if (this.useTilt()) return;
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    const nx = clamp(((x / w) * 2 - 1) * this.sensitivity, -1, 1);
-    const ny = clamp(((y / h) * 2 - 1) * this.sensitivity, -1, 1);
-    this.targetRoll = -nx * this.maxRoll;
-    this.targetPitch = ny * this.maxPitch;
-  }
-
-  private onTouch(e: TouchEvent): void {
-    if (this.useTilt()) return;
-    const t = e.touches[0];
-    if (!t) return;
-    this.onPointer(t.clientX, t.clientY);
-  }
-
-  private zero(): void {
-    this.targetRoll = 0;
-    this.targetPitch = 0;
-  }
 }

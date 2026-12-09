@@ -5,11 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "validate:levels": "node scripts/validate-levels.mjs",
+    "build": "npm run validate:levels && tsc && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.14.0",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/archivo-black": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "three": "^0.169.0",
     "tweakpane": "^4.0.5"
   },

@@ -8,11 +8,11 @@ export class MarbleTrail {
   private colors: Float32Array;
   private buffer: THREE.Vector3[];
   private readonly maxPoints: number;
-  private readonly headColor = new THREE.Color(0xa0e8ff);
+  private readonly headColor = new THREE.Color(0xc7a2ff);
   // Smoothed length (in points) so the tail eases in/out instead of snapping.
   private smoothedLen = 0;
 
-  constructor(scene: THREE.Scene, maxPoints = 120) {
+  constructor(scene: THREE.Scene, maxPoints = 38) {
     this.maxPoints = maxPoints;
     this.positions = new Float32Array(maxPoints * 3);
     this.colors = new Float32Array(maxPoints * 3);

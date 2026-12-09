@@ -25,8 +25,8 @@ export class Collectible implements Animatable {
 
     const geom = new THREE.OctahedronGeometry(this.radius, 0);
     this.mat = new THREE.MeshStandardMaterial({
-      color: 0xffe080,
-      emissive: 0xffc040,
+      color: 0xaaf8ff,
+      emissive: 0x59dfef,
       emissiveIntensity: 2.4,
       roughness: 0.25,
       metalness: 0.55,
@@ -59,8 +59,6 @@ export class Collectible implements Animatable {
     if (this.collected) return;
     this.collected = true;
     this.mesh.visible = false;
-    // Park the body well outside any future intersections so further events
-    // for this collectible never fire (cleanup happens at level unload).
-    this.body.setTranslation({ x: 0, y: -1000, z: 0 }, true);
+    this.collider.setEnabled(false);
   }
 }

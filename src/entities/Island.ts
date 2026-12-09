@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import RAPIER from '@dimforge/rapier3d-compat';
 import { Config } from '../core/Config';
-import { damp } from '../utils/math';
+import { clamp } from '../utils/math';
 
 function disposeRecursive(obj: THREE.Object3D): void {
   obj.traverse((node) => {
@@ -27,10 +27,17 @@ export class Island {
   private tmpVec = new THREE.Vector3();
   private tmpQuat = new THREE.Quaternion();
 
+  private previousRoll = 0;
+  private previousPitch = 0;
+  private rollSpeed = 0;
+  private pitchSpeed = 0;
   private currentRoll = 0;
   private currentPitch = 0;
 
-  constructor(scene: THREE.Scene, private world: RAPIER.World) {
+  constructor(
+    scene: THREE.Scene,
+    private world: RAPIER.World,
+  ) {
     this.group = new THREE.Group();
     scene.add(this.group);
   }
@@ -53,6 +60,10 @@ export class Island {
   }
 
   registerKinematic(mesh: THREE.Object3D, body: RAPIER.RigidBody): void {
+    mesh.getWorldPosition(this.tmpVec);
+    mesh.getWorldQuaternion(this.tmpQuat);
+    body.setTranslation(this.tmpVec, true);
+    body.setRotation(this.tmpQuat, true);
     this.kinematics.push({ mesh, body });
   }
 
@@ -67,14 +78,34 @@ export class Island {
   }
 
   updateTilt(targetRoll: number, targetPitch: number, dt: number): void {
-    const s = Config.island.tiltSmoothing;
-    this.currentRoll = damp(this.currentRoll, targetRoll, s, dt);
-    this.currentPitch = damp(this.currentPitch, targetPitch, s, dt);
+    this.previousRoll = this.currentRoll;
+    this.previousPitch = this.currentPitch;
+    // Bounded acceleration prevents a sudden cursor move from catapulting a resting marble.
+    const response = -Math.log(Config.island.tiltSmoothing);
+    const accelerate = (target: number, angle: number, speed: number) => {
+      const desired = response * response * (target - angle) - 2 * response * speed;
+      const acceleration = clamp(desired, -Config.island.maxAcceleration, Config.island.maxAcceleration);
+      return clamp(speed + acceleration * dt, -Config.island.maxAngularSpeed, Config.island.maxAngularSpeed);
+    };
+    this.rollSpeed = accelerate(targetRoll, this.currentRoll, this.rollSpeed);
+    this.pitchSpeed = accelerate(targetPitch, this.currentPitch, this.pitchSpeed);
+    this.currentRoll += this.rollSpeed * dt;
+    this.currentPitch += this.pitchSpeed * dt;
     this.group.rotation.set(this.currentPitch, 0, this.currentRoll);
     this.group.updateMatrixWorld(true);
   }
 
+  sync(alpha: number): void {
+    this.group.rotation.set(
+      THREE.MathUtils.lerp(this.previousPitch, this.currentPitch, alpha),
+      0,
+      THREE.MathUtils.lerp(this.previousRoll, this.currentRoll, alpha),
+    );
+  }
+
   resetTilt(): void {
+    this.previousRoll = this.previousPitch = 0;
+    this.rollSpeed = this.pitchSpeed = 0;
     this.currentRoll = 0;
     this.currentPitch = 0;
     this.group.rotation.set(0, 0, 0);
@@ -82,14 +113,16 @@ export class Island {
   }
 
   // Drive every registered kinematic body from its mesh's current world transform.
-  syncPhysics(): void {
+  syncPhysics(teleport = false): void {
     for (const { mesh, body } of this.kinematics) {
       mesh.getWorldPosition(this.tmpVec);
       mesh.getWorldQuaternion(this.tmpQuat);
-      body.setNextKinematicTranslation({ x: this.tmpVec.x, y: this.tmpVec.y, z: this.tmpVec.z });
-      body.setNextKinematicRotation({
-        x: this.tmpQuat.x, y: this.tmpQuat.y, z: this.tmpQuat.z, w: this.tmpQuat.w,
-      });
+      if (teleport) {
+        body.setTranslation(this.tmpVec, true);
+        body.setRotation(this.tmpQuat, true);
+      }
+      body.setNextKinematicTranslation(this.tmpVec);
+      body.setNextKinematicRotation(this.tmpQuat);
     }
   }
 

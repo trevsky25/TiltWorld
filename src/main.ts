@@ -1,8 +1,45 @@
-import { Game } from './core/Game';
+import '@fontsource/archivo-black/latin-400.css';
+import '@fontsource-variable/dm-sans/wght.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import './ui/game.css';
+import { MainMenu } from './ui/MainMenu';
+import { Settings } from './core/Settings';
+import { Progress } from './core/Progress';
+import { InputController } from './core/InputController';
+import { AudioManager } from './core/AudioManager';
+import type { Game } from './core/Game';
 
-const container = document.getElementById('app');
-if (!container) throw new Error('Missing #app container');
-
-Game.start(container).catch((err) => {
-  console.error('Tilt World failed to start:', err);
+const container = document.querySelector<HTMLElement>('#app')!;
+const settings = new Settings();
+const progress = new Progress();
+const audio = new AudioManager();
+audio.setMuted(settings.data.audioMuted);
+settings.onChange((s) => audio.setMuted(s.audioMuted));
+const input = new InputController();
+function syncInput() {
+  input.setMode(settings.data.inputMode);
+  input.setSensitivity(settings.data.tiltSensitivity);
+}
+syncInput();
+settings.onChange(syncInput);
+let game: Game | undefined;
+const menu = new MainMenu(container, progress, settings, async (index) => {
+  menu.busy(true);
+  menu.status('Preparing the island…');
+  try {
+    void input.enableOrientation();
+    void audio.ensureStarted().catch(() => {});
+    if (!game) {
+      const { Game } = await import('./core/Game');
+      game = await Game.start(container, settings, progress, audio, input, (page) => menu.show(page));
+    }
+    game.startLevel(index);
+    menu.hide();
+  } catch (error) {
+    console.error('Tilt World could not start the course', error);
+    menu.show();
+    menu.status('The 3D course could not start. Enable WebGL in your browser and try again.');
+  } finally {
+    menu.busy(false);
+  }
 });

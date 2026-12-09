@@ -9,7 +9,7 @@
   "blocks": [
     { "type": "platform", "position": [-3.5, 0, 0], "size": [4, 0.5, 4], "surface": "ice" },
     { "type": "platform", "position": [0, 0, 0],    "size": [3, 0.5, 4], "surface": "sticky" },
-    { "type": "platform", "position": [2.5, 0, 0],  "size": [2, 0.5, 4], "surface": "ice" },
+    { "type": "platform", "position": [2, 0, 0],    "size": [1, 0.5, 4], "surface": "ice" },
 
     { "type": "wall", "position": [0, 0.55,  2.2], "size": [11, 0.6, 0.2] },
     { "type": "wall", "position": [0, 0.55, -2.2], "size": [11, 0.6, 0.2] },
