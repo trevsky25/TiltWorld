@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="stone" x1=".1" y1="0" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fffaff"/><stop offset=".54" stop-color="#e5d7ff"/><stop offset="1" stop-color="#a997e9"/></linearGradient>
+    <radialGradient id="marble" cx=".32" cy=".22" r=".86"><stop stop-color="#fffaf1"/><stop offset=".27" stop-color="#ffe6aa"/><stop offset=".57" stop-color="#e8ab50"/><stop offset=".75" stop-color="#92603a"/><stop offset="1" stop-color="#f9dba3"/></radialGradient>
+  </defs>
+  <path d="m3 28 45-16 12 8-45 16z" fill="url(#stone)"/>
+  <path d="m17 32 16-6 18 16-15 6z" fill="url(#stone)"/>
+  <g stroke-linejoin="round">
+    <path d="m3 28 12 8v7L3 35zm14 4 19 16v8L17 40z" fill="#8b76bb"/>
+    <path d="m15 36 7-2 6 5-13 4zm22-8 23-8v7l-17 6zm-1 20 15-6v8l-15 6z" fill="#5f4d85"/>
+    <path d="m3 28 45-16m12 8-23 8m-1 20 15-6" stroke="#faf6ff" fill="none" stroke-width="1.35"/>
+  </g>
+  <ellipse cx="37" cy="22.3" rx="7.6" ry="2" fill="#6c5275" opacity=".55"/>
+  <circle cx="36" cy="15.1" r="7.4" fill="url(#marble)" stroke="#f9dca7" stroke-width=".65"/>
+</svg>

@@ -114,6 +114,7 @@ export class Game {
 
   private exit(page: 'home' | 'levels'): void {
     this.state = 'menu';
+    this.audio.setAmbience(false);
     this.input.setActive(false);
     this.audio.setRollSpeed(0);
     this.hud.hide();
@@ -124,6 +125,7 @@ export class Game {
 
   startLevel(index: number): void {
     const i = Math.min(this.progress.unlockedIndex, this.normalizeLevelIndex(index));
+    this.audio.setAmbience(true);
     this.levels.setIndex(i);
     this.restartLevel();
   }
@@ -146,7 +148,7 @@ export class Game {
     for (const p of this.level.pads) this.padByHandle.set(p.collider.handle, p);
     for (const c of this.level.collectibles) this.collectibleByHandle.set(c.collider.handle, c);
     const saved = this.progress.ghost(this.levels.currentIndex);
-    this.ghost = saved ? new GhostMarble(this.island, saved, Config.marble.radius) : null;
+    this.ghost = saved && this.settings.data.showGhost ? new GhostMarble(this.island, saved, Config.marble.radius) : null;
     this.island.resetTilt();
     this.island.animateAll(0);
     this.island.syncPhysics(true);
@@ -395,6 +397,7 @@ export class Game {
 
   private applyCameraShake(dt: number): void {
     const cam = this.renderer.camera;
+    if (!this.settings.data.cameraShake) this.shakeAmount = 0;
     if (this.shakeAmount > 0.001) {
       cam.position.x = this.renderer.home.x + (Math.random() - 0.5) * this.shakeAmount;
       cam.position.y = this.renderer.home.y + (Math.random() - 0.5) * this.shakeAmount;

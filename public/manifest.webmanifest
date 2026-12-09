@@ -9,7 +9,7 @@
   "theme_color": "#100d17",
   "icons": [
     {
-      "src": "/orbit.svg",
+      "src": "/tilt-mark.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

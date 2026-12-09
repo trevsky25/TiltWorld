@@ -5,7 +5,9 @@
 export class AudioManager {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
-  private muted = false;
+  private outputLevel = 0.7;
+  private ambientEnabled = false;
+  private ambientOutput: GainNode | null = null;
 
   // Continuous voices.
   private rollGain: GainNode | null = null;
@@ -25,7 +27,7 @@ export class AudioManager {
     }).webkitAudioContext;
     this.ctx = new Ctor();
     this.master = this.ctx.createGain();
-    this.master.gain.value = this.muted ? 0 : 0.7;
+    this.master.gain.value = this.outputLevel;
     this.master.connect(this.ctx.destination);
 
     this.noiseBuffer = this.makeNoiseBuffer(2.0);
@@ -33,12 +35,19 @@ export class AudioManager {
     this.startAmbientPad();
   }
 
-  setMuted(muted: boolean): void {
-    this.muted = muted;
+  setOutput(muted: boolean, volume: number): void {
+    this.outputLevel = muted ? 0 : volume;
     if (!this.ctx || !this.master) return;
     const t = this.ctx.currentTime;
     this.master.gain.cancelScheduledValues(t);
-    this.master.gain.linearRampToValueAtTime(muted ? 0 : 0.7, t + 0.08);
+    this.master.gain.linearRampToValueAtTime(this.outputLevel, t + 0.08);
+  }
+
+  setAmbience(enabled: boolean): void {
+    this.ambientEnabled = enabled;
+    if (this.ctx && this.ambientOutput) {
+      this.ambientOutput.gain.setTargetAtTime(Number(enabled), this.ctx.currentTime, 0.04);
+    }
   }
 
   // Drive the rolling-noise voice from the marble's speed (m/s).
@@ -183,7 +192,9 @@ export class AudioManager {
     const ctx = this.ctx;
     this.ambientGain = ctx.createGain();
     this.ambientGain.gain.value = 0.04;
-    this.ambientGain.connect(this.master);
+    this.ambientOutput = ctx.createGain();
+    this.ambientOutput.gain.value = Number(this.ambientEnabled);
+    this.ambientGain.connect(this.ambientOutput).connect(this.master);
 
     // Two low oscillators with slight detune to make a slow chorus pad.
     const root = 65.41;            // C2

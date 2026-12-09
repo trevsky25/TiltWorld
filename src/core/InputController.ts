@@ -70,6 +70,7 @@ export class InputController {
   }
 
   setMode(mode: InputMode): void {
+    if (this.mode === mode) return;
     this.mode = mode;
     if (mode === 'pointer' && this.listening) {
       window.removeEventListener('deviceorientation', this.orientation);

@@ -2,6 +2,7 @@ import '@fontsource/archivo-black/latin-400.css';
 import '@fontsource-variable/dm-sans/wght.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import './ui/game.css';
+import './ui/menu.css';
 import { MainMenu } from './ui/MainMenu';
 import { Settings } from './core/Settings';
 import { Progress } from './core/Progress';
@@ -13,8 +14,8 @@ const container = document.querySelector<HTMLElement>('#app')!;
 const settings = new Settings();
 const progress = new Progress();
 const audio = new AudioManager();
-audio.setMuted(settings.data.audioMuted);
-settings.onChange((s) => audio.setMuted(s.audioMuted));
+audio.setOutput(settings.data.audioMuted, settings.data.volume);
+settings.onChange((s) => audio.setOutput(s.audioMuted, s.volume));
 const input = new InputController();
 function syncInput() {
   input.setMode(settings.data.inputMode);
@@ -23,7 +24,11 @@ function syncInput() {
 syncInput();
 settings.onChange(syncInput);
 let game: Game | undefined;
-const menu = new MainMenu(container, progress, settings, async (index) => {
+const previewAudio = async () => {
+  await audio.ensureStarted();
+  audio.playCollect();
+};
+const menu = new MainMenu(container, progress, settings, previewAudio, async (index) => {
   menu.busy(true);
   menu.status('Preparing the island…');
   try {

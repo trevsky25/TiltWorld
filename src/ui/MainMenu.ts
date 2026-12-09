@@ -1,4 +1,5 @@
 import { icon } from './icons';
+import { lightGlass } from './glass';
 import { Progress, formatTime } from '../core/Progress';
 import { Settings } from '../core/Settings';
 import { campaign } from '../levels/campaign';
@@ -21,12 +22,13 @@ export class MainMenu {
     parent: HTMLElement,
     private progress: Progress,
     settings: Settings,
+    previewAudio: () => Promise<void>,
     onPlay: (index: number) => void,
   ) {
     this.el.className = 'lobby';
     this.el.innerHTML = `
       <header class="masthead">
-        <button class="wordmark" data-page="home" aria-label="Tilt World home">${icon('orbit')} TILT WORLD</button>
+        <button class="wordmark" data-page="home" aria-label="Tilt World home"><img src="/tilt-mark.svg" width="43" height="43" alt=""><span>Tilt World</span></button>
         <nav aria-label="Main navigation">
           <button data-page="home">Overview</button><button data-page="levels">Level select</button><button data-page="settings">Settings</button>
         </nav>
@@ -37,25 +39,26 @@ export class MainMenu {
           <div class="hero-art" role="img" aria-label="A chrome marble on a floating lunar labyrinth above a violet nebula"></div>
           <div class="hero-copy">
             <div class="eyebrow hero-kicker"><i></i> Orbital physics puzzler</div>
-            <h1><span>TILT</span><span>WORLD</span></h1>
+            <h1><img src="/tilt-title.svg" alt="Tilt World" width="339" height="104"></h1>
             <p>Tilt the island. Guide the marble.<br>Master gravity across ${campaign.length} floating worlds.</p>
             <div class="hero-actions"><button class="action primary" data-play>${icon('play')}<span>Start game</span></button><button class="action secondary" data-guide>${icon('help')}How to play</button></div>
             <div class="load-status" role="status"></div>
           </div>
         </div>
         <div class="telemetry">
-          <section><div class="stat-icon">${icon('layers')}</div><div class="stat-copy"><div class="eyebrow">Campaign progress</div><div class="stat-value"><b data-cleared></b><small> / ${digits(campaign.length)} levels</small></div><div class="segments"></div></div></section>
-          <section><div class="stat-icon">${icon('flag')}</div><div class="stat-copy"><div class="eyebrow">Current level</div><div class="stat-value"><small class="level-index"></small> <b data-current></b></div></div></section>
-          <section><div class="stat-icon">${icon('clock')}</div><div class="stat-copy"><div class="eyebrow">Personal best</div><div class="stat-value" data-best></div></div></section>
+          <section class="glass"><div class="stat-icon">${icon('layers')}</div><div class="stat-copy"><div class="eyebrow">Campaign progress</div><div class="stat-value"><b data-cleared></b><small> / ${digits(campaign.length)} levels</small></div><div class="segments"></div></div></section>
+          <section class="glass"><div class="stat-icon">${icon('flag')}</div><div class="stat-copy"><div class="eyebrow">Current level</div><div class="stat-value"><small class="level-index"></small> <b data-current></b></div></div></section>
+          <section class="glass"><div class="stat-icon">${icon('clock')}</div><div class="stat-copy"><div class="eyebrow">Personal best</div><div class="stat-value" data-best></div></div></section>
         </div>
         <footer><div class="shortcuts"><span>${icon('mouse')}<span class="desktop-hint">Mouse to tilt</span><span class="touch-hint">Touch to tilt</span></span><span><kbd>R</kbd> Restart</span><span><kbd>Esc</kbd> Pause</span></div><span class="save-note"><i></i> Local save</span></footer>
       </section>`;
     parent.append(this.el);
+    lightGlass(this.el);
     this.home = this.el.querySelector('.home')!;
     this.play = this.el.querySelector('[data-play]')!;
     this.mute = this.el.querySelector('.sound')!;
     this.select = new LevelSelect(this.el, progress, onPlay);
-    this.options = new SettingsPanel(this.el, settings, progress);
+    this.options = new SettingsPanel(this.el, settings, progress, previewAudio);
     this.guide = document.createElement('dialog');
     this.guide.className = 'guide panel';
     this.guide.setAttribute('aria-labelledby', 'help-title');
@@ -106,6 +109,7 @@ export class MainMenu {
 
   show(page: Page = 'home'): void {
     this.el.hidden = false;
+    this.el.scrollTop = 0;
     this.home.hidden = page !== 'home';
     this.select.show(page === 'levels');
     this.options.show(page === 'settings');
@@ -130,6 +134,12 @@ export class MainMenu {
     this.el.querySelector('.load-status')!.textContent = message;
   }
   busy(value: boolean): void {
+    this.el.setAttribute('aria-busy', String(value));
+    if (value) {
+      const launch = this.el.querySelector<HTMLButtonElement>('.launch-course')!;
+      if (!this.home.hidden) this.play.querySelector('span')!.textContent = 'Starting…';
+      else launch.textContent = 'Starting…';
+    }
     this.el.inert = value;
   }
   hide(): void {

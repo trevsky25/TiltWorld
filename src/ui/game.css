@@ -102,13 +102,6 @@ select {
   padding: 5px 0;
   white-space: nowrap;
 }
-.wordmark .icon {
-  width: 35px;
-  height: 35px;
-  color: var(--lilac);
-  stroke-width: 1.55;
-  overflow: visible;
-}
 nav {
   height: 100%;
   display: flex;
@@ -238,19 +231,11 @@ h1 {
     sans-serif;
   letter-spacing: -0.078em;
 }
-h1 span {
+h1 img {
+  width: 3.62em;
+  max-width: 100%;
+  height: 1.36em;
   display: block;
-  width: max-content;
-  transform: skewX(-7deg);
-  transform-origin: 0 100%;
-}
-h1 span + span {
-  color: var(--lilac);
-  background: linear-gradient(145deg, #e6d4ff 5%, #ccacff 45%, #a87fdc);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  padding-right: 0.08em;
 }
 .hero p {
   margin: 0;
@@ -316,26 +301,6 @@ h1 span + span {
   color: var(--gold);
   font-size: 13px;
   max-width: 390px;
-}
-.telemetry {
-  flex: none;
-  padding: 0 var(--gutter);
-  display: grid;
-  grid-template-columns: 1.1fr 1fr 0.86fr;
-  align-items: center;
-  min-height: 113px;
-  background: linear-gradient(115deg, #1b1724, #16141e 80%);
-  border-block: 1px solid var(--line);
-}
-.telemetry section {
-  display: flex;
-  align-items: center;
-  gap: clamp(12px, 1.6vw, 30px);
-  min-height: 53px;
-}
-.telemetry section + section {
-  padding-left: clamp(20px, 4vw, 75px);
-  border-left: 1px solid #ffffff16;
 }
 .stat-icon {
   width: 43px;
@@ -437,13 +402,6 @@ kbd {
 .touch-hint {
   display: none;
 }
-.menu-page {
-  flex: 1;
-  padding: clamp(30px, 5vh, 70px) var(--gutter) 40px;
-  background:
-    linear-gradient(110deg, #100e18f8, #110d19da),
-    url('/art/lunar-sky.webp') center / cover;
-}
 h2 {
   margin: 7px 0 12px;
   font:
@@ -462,122 +420,12 @@ h2 {
   margin: 0;
   font-size: 15px;
 }
-.course-grid {
-  margin-top: 28px;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 12px;
-}
-.course-card {
-  position: relative;
-  padding: 13px 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  background: #221b2e;
-  border: 1px solid #705789;
-  text-align: left;
-  border-radius: 9px;
-}
-.course-card:hover:enabled {
-  border-color: var(--lilac);
-  background: #30243f;
-}
-.course-card:disabled {
-  background: #18151f;
-  border-color: #332c3c;
-  color: #b7adc4;
-}
-.course-state {
-  position: absolute;
-  right: 12px;
-  top: 11px;
-  color: var(--lilac);
-}
-.course-state .icon {
-  width: 14px;
-  height: 14px;
-}
-.course-card:disabled .course-state {
-  color: #89818f;
-}
-.course-num,
-.course-card small {
-  font: 9px var(--mono);
-  letter-spacing: 1px;
-  color: #b8a7c7;
-}
-.course-card canvas {
-  width: 100%;
-  height: clamp(34px, 6vh, 74px);
-  object-fit: contain;
-  margin: 6px 0;
-}
-.course-card:disabled canvas {
-  opacity: 0.54;
-}
-.course-card strong {
-  font-size: 16px;
-  font-weight: 600;
-}
-.course-card small {
-  letter-spacing: 0;
-  margin-top: 3px;
-}
-.settings-list {
-  max-width: 780px;
-  margin-top: 30px;
-  border-top: 1px solid var(--line);
-}
-.settings-list label {
-  min-height: 77px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.settings-list label > span:first-child {
-  display: grid;
-  gap: 4px;
-}
-.settings-list small {
-  color: var(--muted);
-  font-size: 13px;
-}
-.settings-list select,
-.range output {
-  font: 12px var(--mono);
-  color: var(--paper);
-}
-.settings-list select {
-  background: #211b2b;
-  border: 1px solid #54485f;
-  border-radius: 6px;
-  padding: 8px;
-}
-.range {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.settings-list input {
-  accent-color: var(--lilac);
-}
-.settings-list input[type='checkbox'] {
-  width: 20px;
-  height: 20px;
-}
-.reset-progress,
 .text-button {
   font-size: 13px;
   color: var(--muted);
   text-decoration: underline;
   text-underline-offset: 4px;
   padding: 12px 0;
-}
-.reset-progress {
-  margin-top: 14px;
 }
 .veil {
   position: absolute;
@@ -723,12 +571,6 @@ h2 {
   }
 }
 @media (max-width: 900px) {
-  .course-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .telemetry section + section {
-    padding-left: 22px;
-  }
   .stat-icon {
     width: 34px;
     height: 34px;
@@ -755,9 +597,9 @@ h2 {
     font-size: 16px;
     gap: 8px;
   }
-  .wordmark .icon {
-    width: 28px;
-    height: 28px;
+  .wordmark img {
+    width: 35px;
+    height: 35px;
   }
   .masthead nav {
     grid-row: 2;
@@ -825,17 +667,6 @@ h2 {
     padding: 0 16px;
     font-size: 13px;
   }
-  .telemetry {
-    min-height: 85px;
-    grid-template-columns: 1.05fr 1.15fr 0.8fr;
-    gap: 8px;
-  }
-  .telemetry section {
-    min-height: 38px;
-  }
-  .telemetry section + section {
-    padding-left: 10px;
-  }
   .stat-icon {
     display: none;
   }
@@ -861,26 +692,6 @@ h2 {
   }
   .shortcuts {
     gap: 12px;
-  }
-  .course-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .course-card {
-    padding: 11px;
-  }
-  .settings-list label {
-    min-height: 78px;
-  }
-  .settings-list small {
-    max-width: 180px;
-  }
-  .range {
-    gap: 3px;
-    flex-direction: column;
-  }
-  .range input {
-    width: 92px;
   }
   .hud {
     padding: 16px;

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 339 104" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="pearl" x2=".12" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dcd7e8"/></linearGradient>
+    <linearGradient id="amethyst" x1=".12" x2=".85" y2="1"><stop stop-color="#f0ddff"/><stop offset=".58" stop-color="#cba9fa"/><stop offset="1" stop-color="#a991e2"/></linearGradient>
+  </defs>
+  <g transform="translate(11 2) skewX(-10)" fill="url(#pearl)">
+    <path d="M0 0h63l-5 11H39v36H23V11H0zm69 0h16v47H69zm25 0h16v35h35l-5 12H94zm37 0h63l-5 11h-19v36h-16V11h-23z"/>
+  </g>
+  <g transform="translate(10 55) skewX(-10)" fill="url(#amethyst)" fill-rule="evenodd">
+    <path d="M0 0h16l6 30L34 6h13l10 24 8-30h16L67 47H50L39 23 28 47H11z"/>
+    <path d="M90 0h40l10 10v27l-10 10H90L80 37V10zm9 12-4 4v15l4 4h22l4-4V16l-4-4z"/>
+    <path d="M148 0h46l10 10v13l-9 8 14 16h-20l-16-19v-5h12l4-3v-6l-4-3h-21v36h-16z"/>
+    <path d="M213 0h16v35h34l-5 12h-45z"/>
+    <path d="M270 0h44l13 13v21l-13 13h-44zm16 12v23h20l6-6V18l-6-6z"/>
+  </g>
+</svg>

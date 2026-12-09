@@ -1,7 +1,5 @@
 // Small interface pictograms share a single stroke weight and viewport.
 const paths = {
-  orbit:
-    '<circle cx="12" cy="12" r="6.5"/><ellipse cx="12" cy="12" rx="12" ry="3.9" transform="rotate(-34 12 12)"/><circle cx="18" cy="3.5" r="1" fill="currentColor" stroke="none"/>',
   play: '<path d="M7 4.5 20 12 7 19.5Z" fill="currentColor" stroke="none"/>',
   sound: '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
   mute: '<path d="M11 5 6 9H3v6h3l5 4zM16 9l6 6m0-6-6 6"/>',
