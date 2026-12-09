@@ -1,0 +1,37 @@
+{
+  "name": "Triptych",
+  "tip": "Three chambers share two narrow doorways. Bank a crystal in each room, then cross the outer balcony to the cup.",
+  "marbleStart": [-6.5, 0.76, -1.4],
+  "goal": {"position": [0, 0, -5.2], "size": [2.2, 0.5, 2.2], "holeRadius": 0.47},
+  "blocks": [
+    {"type": "platform", "position": [-5.6, 0, 0], "size": [4, 0.5, 5], "material": {"color": 11582149}},
+    {"type": "platform", "position": [0, 0, 0], "size": [4, 0.5, 5], "surface": "ice"},
+    {"type": "platform", "position": [5.6, 0, 0], "size": [4, 0.5, 5], "surface": "sticky"},
+    {"type": "platform", "position": [-2.8, 0, 1.6], "size": [1.6, 0.5, 1.1], "material": {"color": 11582149}},
+    {"type": "platform", "position": [2.8, 0, -1.6], "size": [1.6, 0.5, 1], "material": {"color": 11582149}},
+    {"type": "platform", "position": [6.65, 0, -3.45], "size": [1.1, 0.5, 1.9], "material": {"color": 11582149}},
+    {"type": "platform", "position": [6.65, 0, -5.2], "size": [2.1, 0.5, 1.6], "material": {"color": 11582149}},
+    {"type": "platform", "position": [3.33, 0, -5.2], "size": [4.48, 0.5, 0.96], "material": {"color": 11582149}},
+    {"type": "wall", "position": [-7.52, 0.48, 0], "size": [0.15, 0.48, 4.88]},
+    {"type": "wall", "position": [-5.6, 0.48, 2.44], "size": [3.98, 0.48, 0.14]},
+    {"type": "wall", "position": [-5.6, 0.48, -2.44], "size": [3.98, 0.48, 0.14]},
+    {"type": "wall", "position": [-5.56, 0.48, -0.89], "size": [0.21, 0.48, 3.22]},
+    {"type": "wall", "position": [-3.68, 0.48, -0.88], "size": [0.15, 0.48, 3.23]},
+    {"type": "wall", "position": [0, 0.48, -0.48], "size": [0.24, 0.48, 2.9]},
+    {"type": "wall", "position": [-1.92, 0.48, -0.85], "size": [0.14, 0.48, 3.28]},
+    {"type": "wall", "position": [1.92, 0.48, 0.85], "size": [0.14, 0.48, 3.28]},
+    {"type": "wall", "position": [0, 0.48, 2.44], "size": [3.96, 0.48, 0.14]},
+    {"type": "wall", "position": [0, 0.48, -2.44], "size": [3.96, 0.48, 0.14]},
+    {"type": "wall", "position": [5.6, 0.48, -0.52], "size": [0.23, 0.48, 3.86]},
+    {"type": "wall", "position": [3.68, 0.48, 0.88], "size": [0.15, 0.48, 3.23]},
+    {"type": "wall", "position": [7.52, 0.48, 0], "size": [0.15, 0.48, 4.9]},
+    {"type": "wall", "position": [5.6, 0.48, 2.44], "size": [3.96, 0.48, 0.15]},
+    {"type": "wall", "position": [6.65, 0.48, -5.94], "size": [2, 0.48, 0.15]},
+    {"type": "wall", "position": [-1.02, 0.48, -5.2], "size": [0.15, 0.48, 2]}
+  ],
+  "collectibles": [
+    {"position": [-4.62, 0.66, -1.45]},
+    {"position": [0.98, 0.66, -1.6]},
+    {"position": [6.65, 0.66, 1.8]}
+  ]
+}

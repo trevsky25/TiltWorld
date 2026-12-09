@@ -15,6 +15,7 @@ export interface BlockMotion {
   axis: Vec3;          // unit direction (oscillate) / rotation axis
   amplitude?: number;  // distance for oscillate (units)
   frequency: number;   // Hz
+  dwellFraction?: number; // fraction of each oscillation spent at each dock
   dockingStops?: number;  // equally spaced headings where the rotor slows for boarding
   phase?: number;      // radians
 }
@@ -47,6 +48,7 @@ export interface TiltLimits { roll: number; pitch: number; }
 
 export interface LevelData {
   name: string;
+  tip?: string;
   marbleStart: Vec3;
   goal: GoalData;
   blocks: BlockData[];

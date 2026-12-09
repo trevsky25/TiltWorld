@@ -1,0 +1,40 @@
+{
+  "name": "The Long Drop",
+  "tip": "Begin on the summit. Drop through the terraces, then launch back up to the isolated gold cup.",
+  "marbleStart": [-6, 2.76, -3],
+  "goal": {"position": [7, 1.45, -3], "size": [3, 0.5, 3], "holeRadius": 0.445, "color": 12953261},
+  "blocks": [
+    {"type": "platform", "position": [-6, 2, -3], "size": [1.95, 0.5, 1.95], "material": {"color": 12953261}},
+    {"type": "platform", "position": [-1, 1.35, -3], "size": [1.95, 0.5, 1.95], "material": {"color": 12953261}},
+    {"type": "platform", "position": [-1, 1.35, 1], "size": [1.95, 0.5, 1.95], "material": {"color": 12953261}},
+    {"type": "platform", "position": [3, 0.8, 1], "size": [1.95, 0.5, 1.95], "material": {"color": 12953261}},
+    {"type": "platform", "position": [3, 0.8, -3], "size": [2.5, 0.5, 2.5], "material": {"color": 12953261}},
+    {"type": "ramp", "position": [-3.5163, 1.8467, -3], "size": [3.1968, 0.16, 0.91], "rotation": [0, 0, -0.2048]},
+    {"type": "wall", "position": [-3.4797, 2.0229, -3.49], "size": [2.973, 0.21, 0.1], "rotation": [0, 0, -0.2048]},
+    {"type": "wall", "position": [-3.4797, 2.0229, -2.51], "size": [2.973, 0.21, 0.1], "rotation": [0, 0, -0.2048]},
+    {"type": "platform", "position": [-1, 1.3597, -1], "size": [2.13, 0.48, 0.91], "rotation": [0, -1.5708, 0], "surface": "ice"},
+    {"type": "ramp", "position": [0.98, 1.2475, 1], "size": [2.1999, 0.16, 0.91], "rotation": [0, 0, -0.2527]},
+    {"type": "wall", "position": [1.025, 1.4218, 0.51], "size": [2.0459, 0.21, 0.1], "rotation": [0, 0, -0.2527]},
+    {"type": "wall", "position": [1.025, 1.4218, 1.49], "size": [2.0459, 0.21, 0.1], "rotation": [0, 0, -0.2527]},
+    {"type": "platform", "position": [3, 0.8097, -0.8625], "size": [1.855, 0.48, 0.73], "rotation": [0, 1.5708, 0], "material": {"color": 11770024}},
+    {"type": "pad", "position": [4.5758, 0.8, -3], "size": [0.7315, 0.5, 1.45], "rotation": [0, 0, 0], "jumpStrength": 5.65},
+    {"type": "wall", "position": [-6.92, 2.405, -3], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-6, 2.405, -2.08], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-6, 2.405, -3.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-0.08, 1.755, -3], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-1, 1.755, -3.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-1.92, 1.755, 1], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-1, 1.755, 1.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [3.92, 1.205, 1], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [3, 1.205, 1.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [1.805, 1.205, -3], "size": [0.13, 0.34, 2.025]},
+    {"type": "wall", "position": [3, 1.205, -4.195], "size": [2.025, 0.34, 0.13]},
+    {"type": "wall", "position": [8.445, 1.855, -3], "size": [0.13, 0.34, 2.43]},
+    {"type": "wall", "position": [7, 1.855, -1.555], "size": [2.43, 0.34, 0.13]},
+    {"type": "wall", "position": [7, 1.855, -4.445], "size": [2.43, 0.34, 0.13]}
+  ],
+  "collectibles": [
+    {"position": [-1, 2.01, 1]},
+    {"position": [3, 1.46, -3]}
+  ]
+}

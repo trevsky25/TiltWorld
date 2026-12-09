@@ -1,5 +1,6 @@
 {
   "name": "Treasure",
+  "tip": "Pick up every crystal to open the cup. Watch for the gold ring when the last one is yours.",
   "marbleStart": [-4, 0.85, 0],
   "goal": {
     "position": [0, 0, 0],

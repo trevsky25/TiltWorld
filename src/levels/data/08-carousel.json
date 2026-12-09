@@ -1,5 +1,6 @@
 {
   "name": "Carousel",
+  "tip": "Board the moving platform at its lowest point. Roll off when it lines up with the upper ledge.",
   "marbleStart": [-3, 0.85, 0],
   "goal": {
     "position": [2, 1.25, 0],

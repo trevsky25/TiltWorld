@@ -1,0 +1,32 @@
+{
+  "name": "High Water",
+  "tip": "Climb the copper ramp, turn across the upper ledge, and brake down the far slope.",
+  "marbleStart": [-5, 0.76, 2],
+  "goal": {"position": [5, 0, 1], "size": [2.05, 0.5, 2.05], "holeRadius": 0.47, "color": 11190217},
+  "blocks": [
+    {"type": "platform", "position": [-5, 0, 2], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [0, 0.82, 2], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [0, 0.82, -2], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [5, 0, -2], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "ramp", "position": [-2.4791, 0.5828, 2], "size": [3.139, 0.16, 1.26], "rotation": [0, 0, 0.2643]},
+    {"type": "wall", "position": [-2.5261, 0.7565, 1.335], "size": [2.9193, 0.21, 0.1], "rotation": [0, 0, 0.2643]},
+    {"type": "wall", "position": [-2.5261, 0.7565, 2.665], "size": [2.9193, 0.21, 0.1], "rotation": [0, 0, 0.2643]},
+    {"type": "platform", "position": [0, 0.8297, 0], "size": [2.03, 0.48, 1.08], "rotation": [0, 1.5708, 0], "material": {"color": 10399677}},
+    {"type": "ramp", "position": [2.4791, 0.5828, -2], "size": [3.139, 0.16, 1.26], "rotation": [0, 0, -0.2643]},
+    {"type": "wall", "position": [2.5261, 0.7565, -2.665], "size": [2.9193, 0.21, 0.1], "rotation": [0, 0, -0.2643]},
+    {"type": "wall", "position": [2.5261, 0.7565, -1.335], "size": [2.9193, 0.21, 0.1], "rotation": [0, 0, -0.2643]},
+    {"type": "platform", "position": [5, 0.0097, -0.5], "size": [1.03, 0.48, 1.26], "rotation": [0, -1.5708, 0], "material": {"color": 10399677}},
+    {"type": "wall", "position": [-5.97, 0.405, 2], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [-5, 0.405, 2.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [-5, 0.405, 1.03], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [0.97, 1.225, 2], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [0, 1.225, 2.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [-0.97, 1.225, -2], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [0, 1.225, -2.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [5.97, 0.405, -2], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [5, 0.405, -2.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [5.97, 0.405, 1], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [4.03, 0.405, 1], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [5, 0.405, 1.97], "size": [1.6605, 0.34, 0.13]}
+  ]
+}

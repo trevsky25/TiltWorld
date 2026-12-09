@@ -1,5 +1,6 @@
 {
   "name": "Switchback",
+  "tip": "Slow down before the bend, then tilt toward the far end of the L-shaped island.",
   "marbleStart": [-3, 0.85, 0],
   "goal": {
     "position": [0, 0, -3],

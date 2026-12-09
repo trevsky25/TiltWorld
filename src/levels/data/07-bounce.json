@@ -1,5 +1,6 @@
 {
   "name": "Bounce",
+  "tip": "Roll onto the jump pad with a little forward speed to reach the raised landing.",
   "marbleStart": [-2.5, 0.85, 0],
   "goal": {
     "position": [3, 1.25, 0],

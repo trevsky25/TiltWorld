@@ -1,4 +1,4 @@
-import { readdir, readFile } from 'node:fs/promises';
+import { access, readdir, readFile } from 'node:fs/promises';
 
 const BLOCK_TYPES = new Set(['platform', 'wall', 'ramp', 'pad']);
 const SURFACES = new Set(['normal', 'ice', 'sticky']);
@@ -7,8 +7,18 @@ const dataDir = new URL('../src/levels/data/', import.meta.url);
 
 let failures = 0;
 
-for (const file of (await readdir(dataDir)).filter((name) => name.endsWith('.json')).sort()) {
+const files = (await readdir(dataDir)).filter(name => name.endsWith('.json'))
+  .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+
+for (const [index, file] of files.entries()) {
   const errors = [];
+  const slot = String(index + 1).padStart(2, '0');
+  if (!file.startsWith(slot + '-')) errors.push('expected campaign slot ' + slot);
+  try {
+    await access(new URL('../public/art/courses/' + slot + '.webp', import.meta.url));
+  } catch {
+    errors.push('missing rendered course preview for slot ' + slot);
+  }
   const raw = await readFile(new URL(file, dataDir), 'utf8');
   let data;
   try {
@@ -30,13 +40,14 @@ if (failures > 0) {
   process.exit(1);
 }
 
-console.log('All level JSON files are valid.');
+console.log('Validated ' + files.length + ' campaign slots, level files, and course previews.');
 
 function validateLevel(data, label, errors) {
   if (!isRecord(data)) {
     errors.push('level must be an object');
     return;
   }
+  if (data.tip !== undefined) requireString(data.tip, `${label}.tip`, errors);
   requireString(data.name, `${label}.name`, errors);
   requireVec3(data.marbleStart, `${label}.marbleStart`, errors);
   validateGoal(data.goal, `${label}.goal`, errors);
@@ -108,6 +119,10 @@ function validateMotion(value, path, errors) {
   optionalNonNegativeNumber(value.amplitude, `${path}.amplitude`, errors);
   requirePositiveNumber(value.frequency, `${path}.frequency`, errors);
   optionalFiniteNumber(value.phase, `${path}.phase`, errors);
+  const dwell = value.dwellFraction;
+  if (dwell !== undefined && (value.kind !== 'oscillate' || !isFiniteNumber(dwell) || dwell < 0 || dwell >= 0.5)) {
+    errors.push(`${path}.dwellFraction must be in [0, 0.5) on an oscillating block`);
+  }
   const stops = value.dockingStops;
   if (stops !== undefined && (value.kind !== 'rotate' || !Number.isInteger(stops) || stops < 1)) {
     errors.push(`${path}.dockingStops must be a positive integer on a rotating block`);

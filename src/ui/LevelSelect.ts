@@ -1,23 +1,7 @@
-import { campaign } from '../levels/campaign';
+import { campaignMeter } from './campaignMeter';
+import { campaign, chapters } from '../levels/campaign';
 import { Progress, formatTime } from '../core/Progress';
 import { icon } from './icons';
-
-const tips = [
-  'Ease the marble out of its starting circle. A small tilt is enough to roll it into the gold cup.',
-  'Line up with the ramp before crossing the gap. Level the island as you reach the far side.',
-  'Center the marble on the narrow beam. Use small corrections to keep it on course.',
-  'Slow down before the bend, then tilt toward the far end of the L-shaped island.',
-  'Carry your momentum across the ice. Begin braking before you reach the cup.',
-  'Pick up every crystal to open the cup. Watch for the gold ring when the last one is yours.',
-  'Roll onto the jump pad with a little forward speed to reach the raised landing.',
-  'Board the moving platform at its lowest point. Roll off when it lines up with the upper ledge.',
-  'The marble glides on ice and slows on tar. Change your tilt as the surface changes.',
-  'Take the jump pads in sequence. Settle the marble after each landing before the next climb.',
-  'Ride the moving platforms between gardens and collect every crystal along the way.',
-  'Look one corner ahead. Brake early to thread the marble through the narrow passages.',
-  'Climb the first ramp, round the far corner, and line up with the second ramp to reach the cup.',
-  'Use the rotating bridge to visit the crystal islands, then cross to the gold cup.',
-];
 
 const number = (n: number) => String(n).padStart(2, '0');
 const imagePath = (i: number) => '/art/courses/' + number(i + 1) + '.webp';
@@ -29,6 +13,7 @@ export class LevelSelect {
   private preview: HTMLElement;
   private selected = 0;
   private filter: Filter = 'all';
+  private chapterSelect: HTMLSelectElement;
   private rows: HTMLButtonElement[];
 
   constructor(parent: HTMLElement, private progress: Progress, onPick: (index: number) => void) {
@@ -44,17 +29,23 @@ export class LevelSelect {
             <button class="preview-step prev" aria-label="Previous course">${icon('arrow')}</button><button class="preview-step next" aria-label="Next course">${icon('arrow')}</button>
             <div class="stage-orbits" aria-hidden="true"></div><img class="course-art" alt="" width="900" height="440">
           </div>
-          <div class="preview-copy"><h3 id="course-name"></h3><p class="course-tip"></p>
+          <div class="preview-copy"><div class="eyebrow preview-chapter"></div><h3 id="course-name"></h3><p class="course-tip"></p>
             <div class="preview-actions"><button class="action primary launch-course"></button><span class="course-record"></span></div>
           </div>
         </article>
         <section class="glass course-browser" aria-label="Course directory">
+          <label class="chapter-pick"><span class="eyebrow">Chapter</span><select aria-label="Campaign chapter">
+            <option value="all">All chapters</option>
+            ${chapters.map((chapter, i) => `<option value="${i}">${chapter.name} · ${number(chapter.first)}–${number(chapter.last)}</option>`).join('')}
+          </select></label>
           <div class="directory-filters" role="group" aria-label="Filter courses">
             <button data-filter="all">All courses</button><button data-filter="playable">Playable</button><button data-filter="cleared">Cleared</button>
           </div>
           <div class="course-list"></div><div class="empty-courses" hidden>${icon('flag')}<strong>Your first finish goes here.</strong><p>Reach the gold cup to record a clear.</p><button class="text-button">Browse all courses</button></div>
         </section>
       </div></div>`;
+    this.chapterSelect = this.el.querySelector('.chapter-pick select')!;
+    this.chapterSelect.onchange = () => this.applyFilter(this.filter);
     this.list = this.el.querySelector('.course-list')!;
     this.preview = this.el.querySelector('.course-preview')!;
     this.rows = campaign.map((level, i) => {
@@ -83,6 +74,7 @@ export class LevelSelect {
       button.onclick = () => this.applyFilter(button.dataset.filter as Filter);
     });
     this.el.querySelector<HTMLButtonElement>('.empty-courses button')!.onclick = () => {
+      this.chapterSelect.value = 'all';
       this.applyFilter('all');
       this.el.querySelector<HTMLButtonElement>('[data-filter="all"]')!.focus({ preventScroll: true });
     };
@@ -118,8 +110,10 @@ export class LevelSelect {
     this.preview.querySelector('.availability')!.innerHTML = !unlocked ? icon('lock') + 'Locked'
       : best === null ? '<i></i>Ready to play' : icon('check') + 'Cleared';
     this.preview.querySelector<HTMLImageElement>('.course-art')!.src = imagePath(i);
+    const chapterIndex = chapters.findIndex(chapter => i + 1 <= chapter.last);
+    this.preview.querySelector('.preview-chapter')!.textContent = 'Chapter ' + number(chapterIndex + 1) + ' · ' + chapters[chapterIndex].name;
     this.preview.querySelector('h3')!.textContent = level.name;
-    this.preview.querySelector('.course-tip')!.textContent = tips[i];
+    this.preview.querySelector('.course-tip')!.textContent = level.tip ?? (level.collectibles?.length ? 'Gather the crystals to unlock the gold cup.' : 'Guide the marble to the gold cup.');
     const launch = this.preview.querySelector<HTMLButtonElement>('.launch-course')!;
     launch.disabled = !unlocked;
     launch.innerHTML = !unlocked ? icon('lock') + 'Locked' : icon('play') + (best === null ? 'Play level' : 'Replay level');
@@ -131,13 +125,21 @@ export class LevelSelect {
     this.filter = filter;
     this.el.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach(b =>
       b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+    const chapter = this.chapterSelect.value === 'all' ? null : chapters[Number(this.chapterSelect.value)];
     for (const [i, row] of this.rows.entries()) {
-      row.hidden = filter === 'cleared' ? this.progress.bestTime(i) === null : filter === 'playable' && !this.progress.isUnlocked(i);
+      const outsideChapter = chapter !== null && (i + 1 < chapter.first || i + 1 > chapter.last);
+      row.hidden = outsideChapter || (filter === 'cleared' ? this.progress.bestTime(i) === null : filter === 'playable' && !this.progress.isUnlocked(i));
     }
     const first = this.rows.findIndex(row => !row.hidden);
     this.list.hidden = first < 0;
-    this.el.querySelector<HTMLElement>('.empty-courses')!.hidden = first >= 0;
-    this.select(first >= 0 && this.rows[this.selected].hidden ? first : this.selected);
+    const empty = this.el.querySelector<HTMLElement>('.empty-courses')!;
+    empty.hidden = first >= 0;
+    if (first < 0) {
+      empty.querySelector('strong')!.textContent = filter === 'cleared' ? 'No cleared courses here yet.' : 'This chapter is still locked.';
+      empty.querySelector('p')!.textContent = filter === 'cleared' ? 'Reach the gold cup to record a clear.' : 'Complete the preceding courses to unlock this chapter.';
+    }
+    const fallback = chapter ? chapter.first - 1 : this.selected;
+    this.select(first < 0 ? fallback : this.rows[this.selected].hidden ? first : this.selected);
     this.list.scrollTop = 0;
     if (first >= 0) this.revealRow();
   }
@@ -148,7 +150,7 @@ export class LevelSelect {
     const unlocked = Math.min(campaign.length, this.progress.unlockedIndex + 1);
     this.selected = Math.min(this.progress.lastPlayedIndex, unlocked - 1);
     this.el.querySelector('[data-unlocked]')!.textContent = number(unlocked) + ' / ' + number(campaign.length) + ' unlocked';
-    this.el.querySelector('.segments')!.innerHTML = campaign.map((_, i) => '<i class="' + (i < unlocked ? 'filled' : '') + '"></i>').join('');
+    this.el.querySelector('.segments')!.innerHTML = campaignMeter(i => i < unlocked);
     this.rows.forEach((row, i) => {
       const state = this.progress.isUnlocked(i) ? (this.progress.bestTime(i) === null ? 'Playable' : 'Cleared') : 'Locked';
       row.querySelector('.row-state')!.innerHTML = icon(state === 'Locked' ? 'lock' : state === 'Cleared' ? 'check' : 'arrow');

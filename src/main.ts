@@ -3,6 +3,7 @@ import '@fontsource-variable/dm-sans/wght.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import './ui/game.css';
 import './ui/menu.css';
+import { campaign } from './levels/campaign';
 import { MainMenu } from './ui/MainMenu';
 import { Settings } from './core/Settings';
 import { Progress } from './core/Progress';
@@ -13,6 +14,12 @@ import type { Game } from './core/Game';
 const container = document.querySelector<HTMLElement>('#app')!;
 const settings = new Settings();
 const progress = new Progress();
+// A best time on a former finale earns access to its newly added successor.
+const frontier = progress.unlockedIndex;
+if (frontier < campaign.length - 1 && progress.bestTime(frontier) !== null) {
+  progress.unlock(frontier + 1);
+  if (progress.lastPlayedIndex === frontier) progress.setLastPlayed(frontier + 1);
+}
 const audio = new AudioManager();
 audio.setOutput(settings.data.audioMuted, settings.data.volume);
 settings.onChange((s) => audio.setOutput(s.audioMuted, s.volume));

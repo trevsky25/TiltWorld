@@ -1,0 +1,38 @@
+{
+  "name": "Slipstream",
+  "tip": "Carry the marble from ice onto the shuttle, then brake on the far side before the return climb.",
+  "marbleStart": [-5, 0.76, -3],
+  "goal": {"position": [6, 0.72, -2], "size": [1.95, 0.5, 1.95], "holeRadius": 0.47, "color": 10403768},
+  "blocks": [
+    {"type": "platform", "position": [-5, 0, -3], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [-1, 0, -3], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [-1, 0, 3], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [3, 0, 3], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [3, 0.72, -2], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [-3, 0.0097, -3], "size": [2.13, 0.48, 1.08], "rotation": [0, 0, 0], "surface": "ice"},
+    {"type": "platform", "position": [-1, 0, 0.0], "size": [2.478, 0.5, 1.58], "rotation": [0, -1.5708, 0], "material": {"color": 9749695}, "motion": {"kind": "oscillate", "axis": [0, 0, 1], "amplitude": 0.826, "frequency": 0.085, "phase": -1.5708, "dwellFraction": 0.24}},
+    {"type": "platform", "position": [1, 0.0097, 3], "size": [2.13, 0.48, 1.08], "rotation": [0, 0, 0], "surface": "sticky"},
+    {"type": "ramp", "position": [3, 0.532, 0.4821], "size": [3.2117, 0.16, 1.08], "rotation": [0, 1.5708, 0.2261]},
+    {"type": "wall", "position": [2.425, 0.7075, 0.5224], "size": [2.9869, 0.21, 0.1], "rotation": [0, 1.5708, 0.2261]},
+    {"type": "wall", "position": [3.575, 0.7075, 0.5224], "size": [2.9869, 0.21, 0.1], "rotation": [0, 1.5708, 0.2261]},
+    {"type": "platform", "position": [4.5, 0.7297, -2], "size": [1.13, 0.48, 0.9], "rotation": [0, 0, 0], "material": {"color": 8760487}},
+    {"type": "wall", "position": [-5.92, 0.405, -3], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-5, 0.405, -2.08], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-5, 0.405, -3.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-0.08, 0.405, -3], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-1, 0.405, -3.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-1.92, 0.405, 3], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-1, 0.405, 3.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [3.92, 0.405, 3], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [3, 0.405, 3.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [2.08, 1.125, -2], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [3, 1.125, -2.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [6.92, 1.125, -2], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [6, 1.125, -1.08], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [6, 1.125, -2.92], "size": [1.5795, 0.34, 0.13]}
+  ],
+  "collectibles": [
+    {"position": [-1, 0.66, 3]},
+    {"position": [3, 1.38, -2]}
+  ]
+}

@@ -1,5 +1,6 @@
 {
   "name": "Orbital",
+  "tip": "Use the rotating bridge to visit the crystal islands, then cross to the gold cup.",
   "marbleStart": [-4, 0.85, 0],
   "goal": {
     "position": [4, 0, 0],

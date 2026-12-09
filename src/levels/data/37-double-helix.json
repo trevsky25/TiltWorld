@@ -1,0 +1,43 @@
+{
+  "name": "Double Helix",
+  "tip": "Work around two rising switchbacks. The slim cross-links join the two sides at different heights.",
+  "marbleStart": [-5, 0.76, 3],
+  "goal": {"position": [-3, 1.75, 6], "size": [1.95, 0.5, 1.95], "holeRadius": 0.47, "color": 10403768},
+  "blocks": [
+    {"type": "platform", "position": [-5, 0, 3], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [0, 0.6, -1], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [0, 0.6, 3], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [5, 1.2, -1], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [5, 1.2, 3], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [1, 1.75, 6], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "ramp", "position": [-2.4907, 0.4709, 0.9926], "size": [4.0308, 0.16, 1.08], "rotation": [0, 0.6747, 0.1494]},
+    {"type": "wall", "position": [-2.8708, 0.6489, 0.5603], "size": [3.7487, 0.21, 0.1], "rotation": [0, 0.6747, 0.1494]},
+    {"type": "wall", "position": [-2.1524, 0.6489, 1.4583], "size": [3.7487, 0.21, 0.1], "rotation": [0, 0.6747, 0.1494]},
+    {"type": "platform", "position": [0, 0.6097, 1], "size": [2.13, 0.48, 0.9], "rotation": [0, -1.5708, 0], "material": {"color": 8760487}},
+    {"type": "ramp", "position": [2.5093, 1.0709, 0.9926], "size": [4.0308, 0.16, 1.08], "rotation": [0, 0.6747, 0.1494]},
+    {"type": "wall", "position": [2.1292, 1.2489, 0.5603], "size": [3.7487, 0.21, 0.1], "rotation": [0, 0.6747, 0.1494]},
+    {"type": "wall", "position": [2.8476, 1.2489, 1.4583], "size": [3.7487, 0.21, 0.1], "rotation": [0, 0.6747, 0.1494]},
+    {"type": "platform", "position": [5, 1.2097, 1], "size": [2.13, 0.48, 1.08], "rotation": [0, -1.5708, 0], "surface": "ice"},
+    {"type": "ramp", "position": [2.987, 1.6467, 4.5098], "size": [2.6991, 0.16, 1.08], "rotation": [0, -2.4981, 0.2052]},
+    {"type": "wall", "position": [3.3613, 1.8229, 4.9478], "size": [2.5102, 0.21, 0.1], "rotation": [0, -2.4981, 0.2052]},
+    {"type": "wall", "position": [2.6713, 1.8229, 4.0278], "size": [2.5102, 0.21, 0.1], "rotation": [0, -2.4981, 0.2052]},
+    {"type": "platform", "position": [-1, 1.7597, 6], "size": [2.13, 0.48, 0.9], "rotation": [0, -3.1416, 0], "material": {"color": 8760487}},
+    {"type": "wall", "position": [-5.92, 0.405, 3], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-5, 0.405, 3.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [0.92, 1.005, -1], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [0, 1.005, -1.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-0.92, 1.005, 3], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [0, 1.005, 3.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [5.92, 1.605, -1], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [5, 1.605, -1.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [5.92, 1.605, 3], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [1, 2.155, 6.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-3.92, 2.155, 6], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-3, 2.155, 6.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-3, 2.155, 5.08], "size": [1.5795, 0.34, 0.13]}
+  ],
+  "collectibles": [
+    {"position": [0, 1.26, 3]},
+    {"position": [5, 1.86, 3]}
+  ]
+}

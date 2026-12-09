@@ -1,0 +1,41 @@
+{
+  "name": "Cold Fusion",
+  "tip": "Bring the marble across the ice, launch onto the middle terrace, then catch the lift for the upper return.",
+  "marbleStart": [-6, 0.76, 3],
+  "goal": {"position": [1, 1.8, -4], "size": [1.95, 0.5, 1.95], "holeRadius": 0.445, "color": 12953261},
+  "blocks": [
+    {"type": "platform", "position": [-6, 0, 3], "size": [1.95, 0.5, 1.95], "material": {"color": 12953261}},
+    {"type": "platform", "position": [-3, 0, 3], "size": [2.5, 0.5, 2.5], "material": {"color": 12953261}},
+    {"type": "platform", "position": [1, 0.65, 3], "size": [3, 0.5, 3], "material": {"color": 12953261}},
+    {"type": "platform", "position": [1, 0.65, -1], "size": [1.95, 0.5, 1.95], "material": {"color": 12953261}},
+    {"type": "platform", "position": [5, 1.8, -1], "size": [1.95, 0.5, 1.95], "material": {"color": 12953261}},
+    {"type": "platform", "position": [5, 1.8, -4], "size": [1.95, 0.5, 1.95], "material": {"color": 12953261}},
+    {"type": "platform", "position": [-4.6375, 0.0097, 3], "size": [0.855, 0.48, 0.91], "rotation": [0, 0, 0], "surface": "ice"},
+    {"type": "pad", "position": [-1.4243, 0, 3], "size": [0.7315, 0.5, 1.45], "rotation": [0, 0, 0], "jumpStrength": 5.65},
+    {"type": "platform", "position": [1, 0.6597, 0.7375], "size": [1.605, 0.48, 0.73], "rotation": [0, 1.5708, 0], "material": {"color": 11770024}},
+    {"type": "platform", "position": [3, 1.225, -1], "size": [2.13, 0.5, 1.6], "rotation": [0, 0, 0], "material": {"color": 9551288}, "motion": {"kind": "oscillate", "axis": [0, 1, 0], "amplitude": 0.575, "frequency": 0.1, "phase": -1.5708, "dwellFraction": 0.24}},
+    {"type": "platform", "position": [5, 1.8097, -2.5], "size": [1.13, 0.48, 0.91], "rotation": [0, 1.5708, 0], "material": {"color": 11770024}},
+    {"type": "platform", "position": [3, 1.8097, -4], "size": [2.13, 0.48, 0.91], "rotation": [0, -3.1416, 0], "material": {"color": 11770024}},
+    {"type": "wall", "position": [3, 2.28, -4.85], "size": [0.2, 0.48, 1.35], "rotation": [0, -3.1416, 0], "material": {"color": 11175801}, "motion": {"kind": "oscillate", "axis": [0, 0, -1], "amplitude": 1.03, "frequency": 0.14}},
+    {"type": "wall", "position": [-6.92, 0.405, 3], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-6, 0.405, 3.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-6, 0.405, 2.08], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-3, 0.405, 4.195], "size": [2.025, 0.34, 0.13]},
+    {"type": "wall", "position": [-3, 0.405, 1.805], "size": [2.025, 0.34, 0.13]},
+    {"type": "wall", "position": [2.445, 1.055, 3], "size": [0.13, 0.34, 2.43]},
+    {"type": "wall", "position": [1, 1.055, 4.445], "size": [2.43, 0.34, 0.13]},
+    {"type": "wall", "position": [0.08, 1.055, -1], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [1, 1.055, -1.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [5.92, 2.205, -1], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [5, 2.205, -0.08], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [5.92, 2.205, -4], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [5, 2.205, -4.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [0.08, 2.205, -4], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [1, 2.205, -3.08], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [1, 2.205, -4.92], "size": [1.5795, 0.34, 0.13]}
+  ],
+  "collectibles": [
+    {"position": [1, 1.31, 3]},
+    {"position": [5, 2.46, -4]}
+  ]
+}

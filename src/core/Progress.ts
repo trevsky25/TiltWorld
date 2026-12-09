@@ -1,3 +1,4 @@
+import { Config } from './Config';
 import { Storage } from './Storage';
 import { GhostRun } from '../entities/GhostMarble';
 
@@ -65,7 +66,7 @@ export class Progress {
   }
 
   saveGhost(index: number, run: GhostRun): void {
-    this.data.ghosts[index] = run;
+    this.data.ghosts[index] = fitGhost(run, Config.ghost.maxSavedSamples);
     this.save();
   }
 
@@ -74,7 +75,25 @@ export class Progress {
     this.save();
   }
 
-  private save(): void { Storage.setJSON(KEY, this.data); }
+  private save(): void {
+    if (Storage.setJSON(KEY, this.data)) return;
+    // Long legacy runs can fill localStorage. Keep every time, unlock and ghost
+    // route, reducing playback resolution only when the full save will not fit.
+    for (const limit of [300, 60, 2]) {
+      const ghosts = Object.fromEntries(Object.entries(this.data.ghosts).map(([key, run]) => [key, fitGhost(run, limit)]));
+      if (Storage.setJSON(KEY, { ...this.data, ghosts })) {
+        this.data.ghosts = ghosts;
+        return;
+      }
+    }
+  }
+}
+
+function fitGhost(run: GhostRun, limit: number): GhostRun {
+  if (run.samples.length <= limit) return run;
+  const stride = (run.samples.length - 1) / (limit - 1);
+  const samples = Array.from({ length: limit }, (_, i) => run.samples[Math.round(i * stride)]);
+  return { duration: run.duration, samples };
 }
 
 // mm:ss.cs (e.g. "1:23.45", "0:03.78")

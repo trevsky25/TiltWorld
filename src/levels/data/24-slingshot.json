@@ -1,0 +1,31 @@
+{
+  "name": "Slingshot",
+  "tip": "Build speed toward the amber pad. Catch the raised island and turn back along its narrow upper arm.",
+  "marbleStart": [-6, 0.76, 1],
+  "goal": {"position": [-2, 0.7, -3], "size": [2.05, 0.5, 2.05], "holeRadius": 0.47, "color": 11190217},
+  "blocks": [
+    {"type": "platform", "position": [-6, 0, 1], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [-2, 0, 1], "size": [2.6, 0.5, 2.6], "material": {"color": 11190217}},
+    {"type": "platform", "position": [2, 0.7, 1], "size": [3.2, 0.5, 3.2], "material": {"color": 11190217}},
+    {"type": "platform", "position": [2, 0.7, -3], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [-4.1375, 0.0097, 1], "size": [1.755, 0.48, 1.26], "rotation": [0, 0, 0], "material": {"color": 10399677}},
+    {"type": "pad", "position": [-0.4155, 0, 1], "size": [0.649, 0.5, 1.45], "rotation": [0, 0, 0], "jumpStrength": 5.65},
+    {"type": "platform", "position": [2, 0.7097, -1.2875], "size": [1.455, 0.48, 1.26], "rotation": [0, 1.5708, 0], "material": {"color": 10399677}},
+    {"type": "platform", "position": [0, 0.7097, -3], "size": [2.03, 0.48, 1.08], "rotation": [0, -3.1416, 0], "material": {"color": 10399677}},
+    {"type": "wall", "position": [-6.97, 0.405, 1], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [-6, 0.405, 1.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [-6, 0.405, 0.03], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [-2, 0.405, 2.245], "size": [2.106, 0.34, 0.13]},
+    {"type": "wall", "position": [-2, 0.405, -0.245], "size": [2.106, 0.34, 0.13]},
+    {"type": "wall", "position": [3.545, 1.105, 1], "size": [0.13, 0.34, 2.592]},
+    {"type": "wall", "position": [2, 1.105, 2.545], "size": [2.592, 0.34, 0.13]},
+    {"type": "wall", "position": [2.97, 1.105, -3], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [2, 1.105, -3.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [-2.97, 1.105, -3], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [-2, 1.105, -2.03], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [-2, 1.105, -3.97], "size": [1.6605, 0.34, 0.13]}
+  ],
+  "collectibles": [
+    {"position": [2, 1.36, -3]}
+  ]
+}

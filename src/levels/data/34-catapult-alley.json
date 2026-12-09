@@ -1,0 +1,36 @@
+{
+  "name": "Catapult Alley",
+  "tip": "Clear the first gap, turn on the middle terrace, then launch north to the last crystal.",
+  "marbleStart": [-6, 0.76, 2],
+  "goal": {"position": [0, 1.2, -2], "size": [1.95, 0.5, 1.95], "holeRadius": 0.47, "color": 10403768},
+  "blocks": [
+    {"type": "platform", "position": [-6, 0, 2], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [-3, 0, 2], "size": [2.55, 0.5, 2.55], "material": {"color": 10403768}},
+    {"type": "platform", "position": [1, 0.6, 2], "size": [3, 0.5, 3], "material": {"color": 10403768}},
+    {"type": "platform", "position": [4, 0.6, 2], "size": [2.55, 0.5, 2.55], "material": {"color": 10403768}},
+    {"type": "platform", "position": [4, 1.2, -2], "size": [3, 0.5, 3], "material": {"color": 10403768}},
+    {"type": "platform", "position": [-4.65, 0.0097, 2], "size": [0.83, 0.48, 1.08], "rotation": [0, 0, 0], "material": {"color": 8760487}},
+    {"type": "pad", "position": [-1.4061, 0, 2], "size": [0.7178, 0.5, 1.45], "rotation": [0, 0, 0], "jumpStrength": 5.65},
+    {"type": "platform", "position": [2.6125, 0.6097, 2], "size": [0.305, 0.48, 1.08], "rotation": [0, 0, 0], "material": {"color": 8760487}},
+    {"type": "pad", "position": [4, 0.6, 0.4061], "size": [0.7178, 0.5, 1.45], "rotation": [0, 1.5708, 0], "jumpStrength": 5.65},
+    {"type": "platform", "position": [1.7375, 1.2097, -2], "size": [1.605, 0.48, 0.9], "rotation": [0, -3.1416, 0], "material": {"color": 8760487}},
+    {"type": "wall", "position": [-6.92, 0.405, 2], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-6, 0.405, 2.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-6, 0.405, 1.08], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-3, 0.405, 3.22], "size": [2.0655, 0.34, 0.13]},
+    {"type": "wall", "position": [-3, 0.405, 0.78], "size": [2.0655, 0.34, 0.13]},
+    {"type": "wall", "position": [1, 1.005, 3.445], "size": [2.43, 0.34, 0.13]},
+    {"type": "wall", "position": [1, 1.005, 0.555], "size": [2.43, 0.34, 0.13]},
+    {"type": "wall", "position": [5.22, 1.005, 2], "size": [0.13, 0.34, 2.0655]},
+    {"type": "wall", "position": [4, 1.005, 3.22], "size": [2.0655, 0.34, 0.13]},
+    {"type": "wall", "position": [5.445, 1.605, -2], "size": [0.13, 0.34, 2.43]},
+    {"type": "wall", "position": [4, 1.605, -3.445], "size": [2.43, 0.34, 0.13]},
+    {"type": "wall", "position": [-0.92, 1.605, -2], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [0, 1.605, -1.08], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [0, 1.605, -2.92], "size": [1.5795, 0.34, 0.13]}
+  ],
+  "collectibles": [
+    {"position": [1, 1.26, 2]},
+    {"position": [4, 1.86, -2]}
+  ]
+}

@@ -350,11 +350,8 @@ h1 img {
 .segments i {
   flex: 1;
   height: 3px;
-  background: #4a4159;
+  background: linear-gradient(to right, var(--lilac) var(--fill), #4a4159 var(--fill));
   border-radius: 1px;
-}
-.segments i.filled {
-  background: var(--lilac);
 }
 footer {
   min-height: 54px;

@@ -1,5 +1,6 @@
 {
   "name": "Ramp Loop",
+  "tip": "Climb the first ramp, round the far corner, and line up with the second ramp to reach the cup.",
   "marbleStart": [-4.5, 0.85, 2],
   "goal": { "position": [-3, 1.5, -2], "size": [3, 0.5, 3], "holeRadius": 0.5 },
   "blocks": [

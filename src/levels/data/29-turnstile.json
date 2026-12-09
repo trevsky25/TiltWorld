@@ -1,0 +1,32 @@
+{
+  "name": "Turnstile",
+  "tip": "Wait for the long rotating bridge to line up. Cross to the crystal, then follow the shelf to the cup.",
+  "marbleStart": [-6, 0.76, 2],
+  "goal": {"position": [5, 0, 2], "size": [1.95, 0.5, 1.95], "holeRadius": 0.47, "color": 10403768},
+  "blocks": [
+    {"type": "platform", "position": [-6, 0, 2], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [-5, 0, -2], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [2, 0, -2], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [2, 0, 2], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [-5.5, 0.0097, 0.0], "size": [2.1931, 0.48, 1.08], "rotation": [0, 1.3258, 0], "material": {"color": 8760487}},
+    {"type": "platform", "position": [-1.5, 0, -2], "size": [5.13, 0.5, 1.25], "rotation": [0, 0, 0], "material": {"color": 10073789}, "motion": {"kind": "rotate", "axis": [0, 1, 0], "frequency": 0.035, "dockingStops": 4}},
+    {"type": "platform", "position": [2, 0.0097, 0], "size": [2.13, 0.48, 1.08], "rotation": [0, -1.5708, 0], "material": {"color": 8760487}},
+    {"type": "platform", "position": [3.5, 0.0097, 2], "size": [1.13, 0.48, 1.08], "rotation": [0, 0, 0], "surface": "ice"},
+    {"type": "wall", "position": [-5.08, 0.405, 2], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-6.92, 0.405, 2], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-6, 0.405, 2.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-5.92, 0.405, -2], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-5, 0.405, -2.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [2.92, 0.405, -2], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [2, 0.405, -2.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [1.08, 0.405, 2], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [2, 0.405, 2.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [5.92, 0.405, 2], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [5, 0.405, 2.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [5, 0.405, 1.08], "size": [1.5795, 0.34, 0.13]}
+  ],
+  "collectibles": [
+    {"position": [2, 0.66, -2]},
+    {"position": [2, 0.66, 2]}
+  ]
+}

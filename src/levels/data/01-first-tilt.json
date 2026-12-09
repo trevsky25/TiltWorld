@@ -1,5 +1,6 @@
 {
   "name": "First Tilt",
+  "tip": "Ease the marble out of its starting circle. A small tilt is enough to roll it into the gold cup.",
   "marbleStart": [-2, 0.85, 0],
   "goal": {
     "position": [3, 0, 0],

@@ -1,0 +1,39 @@
+{
+  "name": "The Orrery",
+  "tip": "Take both outer arcs for crystals. The return arms lead down into the central cup.",
+  "marbleStart": [-5, 0.76, 0],
+  "goal": {"position": [0, 0, 0], "size": [1.95, 0.5, 1.95], "holeRadius": 0.47, "color": 10403768},
+  "blocks": [
+    {"type": "platform", "position": [-5, 0, 0], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [-3, 0, -3], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [1, 0, -4], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [4, 0, -2], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [5, 0, 1], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [1, 0, 4], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [-3, 0, 3], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [-4, 0.0097, -1.5], "size": [1.3419, 0.48, 1.08], "rotation": [0, 0.9828, 0], "material": {"color": 8760487}},
+    {"type": "platform", "position": [-1.0, 0.0097, -3.5], "size": [2.1931, 0.48, 1.08], "rotation": [0, 0.245, 0], "surface": "ice"},
+    {"type": "platform", "position": [2.5, 0.0097, -3], "size": [1.3419, 0.48, 1.08], "rotation": [0, -0.588, 0], "material": {"color": 8760487}},
+    {"type": "platform", "position": [4.5, 0.0097, -0.5], "size": [1.1868, 0.48, 1.08], "rotation": [0, -1.249, 0], "material": {"color": 8760487}},
+    {"type": "wall", "position": [3.6936, 0.48, -0.2312], "size": [0.2, 0.48, 1.35], "rotation": [0, -1.249, 0], "material": {"color": 11175801}, "motion": {"kind": "oscillate", "axis": [-0.9487, 0, 0.3162], "amplitude": 1.03, "frequency": 0.14}},
+    {"type": "platform", "position": [3, 0.0097, 2.5], "size": [2.6425, 0.48, 1.08], "rotation": [0, -2.4981, 0], "material": {"color": 8760487}},
+    {"type": "platform", "position": [-1.0, 0.0097, 3.5], "size": [2.1931, 0.48, 0.9], "rotation": [0, 2.8966, 0], "material": {"color": 8760487}},
+    {"type": "platform", "position": [-4, 0.0097, 1.5], "size": [1.3419, 0.48, 1.08], "rotation": [0, 2.1588, 0], "material": {"color": 8760487}},
+    {"type": "platform", "position": [-2.5, 0.0097, 0], "size": [3.13, 0.48, 1.08], "rotation": [0, 0, 0], "material": {"color": 8760487}},
+    {"type": "platform", "position": [0.5, 0.0097, -2], "size": [2.1931, 0.48, 1.08], "rotation": [0, -1.8158, 0], "material": {"color": 8760487}},
+    {"type": "platform", "position": [0.5, 0.0097, 2], "size": [2.1931, 0.48, 1.08], "rotation": [0, 1.8158, 0], "material": {"color": 8760487}},
+    {"type": "wall", "position": [-5.92, 0.405, 0], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-3, 0.405, -3.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [1, 0.405, -4.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [4.92, 0.405, -2], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [5.92, 0.405, 1], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [1, 0.405, 4.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-3, 0.405, 3.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [0.92, 0.405, 0], "size": [0.13, 0.34, 1.5795]}
+  ],
+  "collectibles": [
+    {"position": [1, 0.66, -4]},
+    {"position": [5, 0.66, 1]},
+    {"position": [-3, 0.66, 3]}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Blue Hour",
+  "tip": "The ice continues through two turns. Use the dry center landing to shed speed.",
+  "marbleStart": [-5, 0.76, -3],
+  "goal": {"position": [3, 0, 4], "size": [2.05, 0.5, 2.05], "holeRadius": 0.47, "color": 11190217},
+  "blocks": [
+    {"type": "platform", "position": [-5, 0, -3], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [-1, 0, -3], "size": [2.05, 0.5, 2.05], "surface": "ice"},
+    {"type": "platform", "position": [-1, 0, 1], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [3, 0, 1], "size": [2.05, 0.5, 2.05], "surface": "ice"},
+    {"type": "platform", "position": [-3, 0.0097, -3], "size": [2.03, 0.48, 1.26], "rotation": [0, 0, 0], "surface": "ice"},
+    {"type": "platform", "position": [-1, 0.0097, -1], "size": [2.03, 0.48, 1.26], "rotation": [0, -1.5708, 0], "material": {"color": 10399677}},
+    {"type": "platform", "position": [1, 0.0097, 1], "size": [2.03, 0.48, 1.26], "rotation": [0, 0, 0], "surface": "ice"},
+    {"type": "platform", "position": [3, 0.0097, 2.5], "size": [1.03, 0.48, 1.26], "rotation": [0, -1.5708, 0], "material": {"color": 10399677}},
+    {"type": "wall", "position": [-5.97, 0.405, -3], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [-5, 0.405, -2.03], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [-5, 0.405, -3.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [-0.03, 0.405, -3], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [-1, 0.405, -3.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [-1.97, 0.405, 1], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [-1, 0.405, 1.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [3.97, 0.405, 1], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [3, 0.405, 0.03], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [3.97, 0.405, 4], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [2.03, 0.405, 4], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [3, 0.405, 4.97], "size": [1.6605, 0.34, 0.13]}
+  ]
+}

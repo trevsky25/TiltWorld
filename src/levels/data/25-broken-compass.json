@@ -1,0 +1,39 @@
+{
+  "name": "Broken Compass",
+  "tip": "Collect the three crystals around the compass. The northern arm climbs and the southern arm is ice.",
+  "marbleStart": [-4, 0.76, 0],
+  "goal": {"position": [-3, 0, 3], "size": [2.05, 0.5, 2.05], "holeRadius": 0.47, "color": 11190217},
+  "blocks": [
+    {"type": "platform", "position": [-4, 0, 0], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [0, 0, 0], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [0, 0.55, -4], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [4, 0, 0], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [0, 0, 4], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [-2, 0.0097, 0], "size": [2.03, 0.48, 1.26], "rotation": [0, 0, 0], "material": {"color": 10399677}},
+    {"type": "ramp", "position": [0, 0.4478, -2.0209], "size": [2.1032, 0.16, 1.26], "rotation": [0, 1.5708, 0.2646]},
+    {"type": "wall", "position": [-0.665, 0.6215, -1.9738], "size": [1.956, 0.21, 0.1], "rotation": [0, 1.5708, 0.2646]},
+    {"type": "wall", "position": [0.665, 0.6215, -1.9738], "size": [1.956, 0.21, 0.1], "rotation": [0, 1.5708, 0.2646]},
+    {"type": "platform", "position": [2, 0.0097, 0], "size": [2.03, 0.48, 1.26], "rotation": [0, 0, 0], "surface": "sticky"},
+    {"type": "platform", "position": [0, 0.0097, 2], "size": [2.03, 0.48, 1.26], "rotation": [0, -1.5708, 0], "surface": "ice"},
+    {"type": "platform", "position": [-1.5, 0.0097, 1.5], "size": [1.4235, 0.48, 1.08], "rotation": [0, -2.3562, 0], "material": {"color": 10399677}},
+    {"type": "wall", "position": [-4.97, 0.405, 0], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [-4, 0.405, 0.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [-4, 0.405, -0.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [0.97, 0.955, -4], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [-0.97, 0.955, -4], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [0, 0.955, -4.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [4.97, 0.405, 0], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [4, 0.405, 0.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [4, 0.405, -0.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [0.97, 0.405, 4], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [-0.97, 0.405, 4], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [0, 0.405, 4.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [-3.97, 0.405, 3], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [-3, 0.405, 3.97], "size": [1.6605, 0.34, 0.13]}
+  ],
+  "collectibles": [
+    {"position": [0, 1.21, -4]},
+    {"position": [4, 0.66, 0]},
+    {"position": [0, 0.66, 4]}
+  ]
+}

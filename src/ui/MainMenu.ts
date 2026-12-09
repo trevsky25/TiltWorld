@@ -1,3 +1,4 @@
+import { campaignMeter } from './campaignMeter';
 import { icon } from './icons';
 import { lightGlass } from './glass';
 import { Progress, formatTime } from '../core/Progress';
@@ -119,9 +120,7 @@ export class MainMenu {
     });
     const done = campaign.filter((_, i) => this.progress.bestTime(i) !== null).length;
     this.el.querySelector('[data-cleared]')!.textContent = digits(done);
-    this.el.querySelector('.segments')!.innerHTML = campaign
-      .map((_, i) => `<i class="${this.progress.bestTime(i) !== null ? 'filled' : ''}"></i>`)
-      .join('');
+    this.el.querySelector('.segments')!.innerHTML = campaignMeter(i => this.progress.bestTime(i) !== null);
     this.el.querySelector('.level-index')!.textContent = digits(this.currentIndex + 1) + ' /';
     this.el.querySelector('[data-current]')!.textContent = campaign[this.currentIndex].name;
     const best = this.progress.bestTime(this.currentIndex);

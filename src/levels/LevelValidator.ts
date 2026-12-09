@@ -23,6 +23,7 @@ export function validateLevelData(raw: unknown, label: string): LevelData {
   }
 
   const data = raw as Partial<LevelData>;
+  if (data.tip !== undefined) requireString(data.tip, `${label}.tip`, errors);
   requireString(data.name, `${label}.name`, errors);
   requireVec3(data.marbleStart, `${label}.marbleStart`, errors);
   validateGoal(data.goal, `${label}.goal`, errors);
@@ -107,6 +108,10 @@ function validateMotion(value: unknown, path: string, errors: string[]): void {
   optionalNonNegativeNumber(motion.amplitude, `${path}.amplitude`, errors);
   requirePositiveNumber(motion.frequency, `${path}.frequency`, errors);
   optionalFiniteNumber(motion.phase, `${path}.phase`, errors);
+  const dwell = motion.dwellFraction;
+  if (dwell !== undefined && (motion.kind !== 'oscillate' || !isFiniteNumber(dwell) || dwell < 0 || dwell >= 0.5)) {
+    errors.push(`${path}.dwellFraction must be in [0, 0.5) on an oscillating block`);
+  }
   const stops = motion.dockingStops;
   if (stops !== undefined && (motion.kind !== 'rotate' || !Number.isInteger(stops) || stops < 1)) {
     errors.push(`${path}.dockingStops must be a positive integer on a rotating block`);

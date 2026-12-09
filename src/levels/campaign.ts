@@ -1,34 +1,20 @@
-import { LevelData } from './types';
+/// <reference types="vite/client" />
 import { validateLevelData } from './LevelValidator';
 
-import level01 from './data/01-first-tilt.json';
-import level02 from './data/02-the-gap.json';
-import level03 from './data/03-threading.json';
-import level04 from './data/04-switchback.json';
-import level05 from './data/05-ice-slide.json';
-import level06 from './data/06-treasure.json';
-import level07 from './data/07-bounce.json';
-import level08 from './data/08-carousel.json';
-import level09 from './data/09-tarpit-drift.json';
-import level10 from './data/10-spiral-up.json';
-import level11 from './data/11-garden.json';
-import level12 from './data/12-the-maze.json';
-import level13 from './data/13-ramp-loop.json';
-import level14 from './data/14-orbital.json';
+const files = import.meta.glob<unknown>('./data/*.json', { eager: true, import: 'default' });
 
-export const campaign: LevelData[] = [
-  validateLevelData(level01, '01-first-tilt.json'),
-  validateLevelData(level02, '02-the-gap.json'),
-  validateLevelData(level03, '03-threading.json'),
-  validateLevelData(level04, '04-switchback.json'),
-  validateLevelData(level05, '05-ice-slide.json'),
-  validateLevelData(level06, '06-treasure.json'),
-  validateLevelData(level07, '07-bounce.json'),
-  validateLevelData(level08, '08-carousel.json'),
-  validateLevelData(level09, '09-tarpit-drift.json'),
-  validateLevelData(level10, '10-spiral-up.json'),
-  validateLevelData(level11, '11-garden.json'),
-  validateLevelData(level12, '12-the-maze.json'),
-  validateLevelData(level13, '13-ramp-loop.json'),
-  validateLevelData(level14, '14-orbital.json'),
+// The numeric prefix is the persistent save slot. New courses append to the campaign.
+export const campaign = Object.entries(files).sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }))
+  .map(([path, data], index) => {
+    const filename = path.slice(path.lastIndexOf('/') + 1);
+    if (Number(filename.split('-')[0]) !== index + 1) throw new Error('Unexpected campaign slot: ' + filename);
+    return validateLevelData(data, filename);
+  });
+
+export const chapters = [
+  { name: 'Flight School', first: 1, last: 7 },
+  { name: 'Orbital Works', first: 8, last: 14 },
+  { name: 'Rift Survey', first: 15, last: 26 },
+  { name: 'Tidal Engines', first: 27, last: 38 },
+  { name: 'Event Horizon', first: 39, last: campaign.length },
 ];

@@ -12,11 +12,12 @@ export const Storage = {
       return fallback;
     }
   },
-  setJSON<T>(key: string, value: T): void {
+  setJSON<T>(key: string, value: T): boolean {
     try {
       localStorage.setItem(NS + key, JSON.stringify(value));
+      return true;
     } catch {
-      // Quota or sandbox issues — silently swallow; settings reset next session.
+      return false;
     }
   },
   remove(key: string): void {

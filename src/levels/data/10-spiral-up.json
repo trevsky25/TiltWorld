@@ -1,5 +1,6 @@
 {
   "name": "Spiral Up",
+  "tip": "Take the jump pads in sequence. Settle the marble after each landing before the next climb.",
   "marbleStart": [-4, 0.85, 0],
   "goal": {
     "position": [4, 2.5, 0],

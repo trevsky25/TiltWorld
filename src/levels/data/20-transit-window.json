@@ -1,0 +1,32 @@
+{
+  "name": "Transit Window",
+  "tip": "Roll aboard the teal shuttle when it reaches your bank. Collect the far crystal before turning for home.",
+  "marbleStart": [-5, 0.76, 2],
+  "goal": {"position": [5, 0, 2], "size": [2.05, 0.5, 2.05], "holeRadius": 0.47, "color": 11190217},
+  "blocks": [
+    {"type": "platform", "position": [-5, 0, 2], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [-5, 0, -2], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [2, 0, -2], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [2, 0, 2], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [-5, 0.0097, 0], "size": [2.03, 0.48, 1.26], "rotation": [0, 1.5708, 0], "material": {"color": 10399677}},
+    {"type": "platform", "position": [-1.5, 0, -2], "size": [2.7, 0.5, 1.58], "rotation": [0, 0, 0], "material": {"color": 9749695}, "motion": {"kind": "oscillate", "axis": [1, 0, 0], "amplitude": 1.165, "frequency": 0.085, "phase": -1.5708, "dwellFraction": 0.24}},
+    {"type": "platform", "position": [2, 0.0097, 0], "size": [2.03, 0.48, 1.26], "rotation": [0, -1.5708, 0], "material": {"color": 10399677}},
+    {"type": "platform", "position": [3.5, 0.0097, 2], "size": [1.03, 0.48, 1.08], "rotation": [0, 0, 0], "material": {"color": 10399677}},
+    {"type": "wall", "position": [-4.03, 0.405, 2], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [-5.97, 0.405, 2], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [-5, 0.405, 2.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [-5.97, 0.405, -2], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [-5, 0.405, -2.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [2.97, 0.405, -2], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [2, 0.405, -2.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [1.03, 0.405, 2], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [2, 0.405, 2.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [5.97, 0.405, 2], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [5, 0.405, 2.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [5, 0.405, 1.03], "size": [1.6605, 0.34, 0.13]}
+  ],
+  "collectibles": [
+    {"position": [2, 0.66, -2]},
+    {"position": [2, 0.66, 2]}
+  ]
+}

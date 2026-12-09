@@ -1,5 +1,6 @@
 {
   "name": "The Maze",
+  "tip": "Look one corner ahead. Brake early to thread the marble through the narrow passages.",
   "marbleStart": [-4, 0.85, 2],
   "goal": {
     "position": [4, 0, -2],

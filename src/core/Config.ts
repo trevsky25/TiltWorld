@@ -41,6 +41,9 @@ export const Config = {
     clearColor: 0x0a0a14,
     shadowMapSize: 2048,
   },
+  ghost: {
+    maxSavedSamples: 1200,
+  },
   impact: {
     // Camera shake & flash sprite calibration, applied to per-step impact
     // magnitudes from Rapier contact-force events.

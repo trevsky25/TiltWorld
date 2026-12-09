@@ -1,0 +1,42 @@
+{
+  "name": "Icefall",
+  "tip": "Start high and descend the staircase. Brake on the rough terraces before the icy crosswalks.",
+  "marbleStart": [-5, 2.46, -3],
+  "goal": {"position": [-1, 0, 3], "size": [1.95, 0.5, 1.95], "holeRadius": 0.47, "color": 10403768},
+  "blocks": [
+    {"type": "platform", "position": [-5, 1.7, -3], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [0, 1.05, -3], "size": [1.95, 0.5, 1.95], "surface": "sticky"},
+    {"type": "platform", "position": [0, 1.05, 0], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "platform", "position": [4, 0.45, 0], "size": [1.95, 0.5, 1.95], "surface": "sticky"},
+    {"type": "platform", "position": [4, 0.45, 3], "size": [1.95, 0.5, 1.95], "material": {"color": 10403768}},
+    {"type": "ramp", "position": [-2.5163, 1.5467, -3], "size": [3.1968, 0.16, 1.08], "rotation": [0, 0, -0.2048]},
+    {"type": "wall", "position": [-2.4797, 1.7229, -3.575], "size": [2.973, 0.21, 0.1], "rotation": [0, 0, -0.2048]},
+    {"type": "wall", "position": [-2.4797, 1.7229, -2.425], "size": [2.973, 0.21, 0.1], "rotation": [0, 0, -0.2048]},
+    {"type": "platform", "position": [0, 1.0597, -1.5], "size": [1.13, 0.48, 1.08], "rotation": [0, -1.5708, 0], "surface": "ice"},
+    {"type": "ramp", "position": [1.9783, 0.923, 0], "size": [2.2129, 0.16, 1.08], "rotation": [0, 0, -0.2746]},
+    {"type": "wall", "position": [2.0271, 1.0963, -0.575], "size": [2.058, 0.21, 0.1], "rotation": [0, 0, -0.2746]},
+    {"type": "wall", "position": [2.0271, 1.0963, 0.575], "size": [2.058, 0.21, 0.1], "rotation": [0, 0, -0.2746]},
+    {"type": "platform", "position": [4, 0.4597, 1.5], "size": [1.13, 0.48, 1.08], "rotation": [0, -1.5708, 0], "surface": "ice"},
+    {"type": "ramp", "position": [1.5114, 0.3958, 3], "size": [3.1622, 0.16, 1.08], "rotation": [0, -3.1416, -0.1428]},
+    {"type": "wall", "position": [1.4858, 0.574, 3.575], "size": [2.9408, 0.21, 0.1], "rotation": [0, -3.1416, -0.1428]},
+    {"type": "wall", "position": [1.4858, 0.574, 2.425], "size": [2.9408, 0.21, 0.1], "rotation": [0, -3.1416, -0.1428]},
+    {"type": "wall", "position": [-5.92, 2.105, -3], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-5, 2.105, -2.08], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-5, 2.105, -3.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [0.92, 1.455, -3], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [0, 1.455, -3.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-0.92, 1.455, 0], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [0, 1.455, 0.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [4.92, 0.855, 0], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [4, 0.855, -0.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [4.92, 0.855, 3], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [4, 0.855, 3.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-1.92, 0.405, 3], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-1, 0.405, 3.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-1, 0.405, 2.08], "size": [1.5795, 0.34, 0.13]}
+  ],
+  "collectibles": [
+    {"position": [0, 1.71, 0]},
+    {"position": [4, 1.11, 3]}
+  ]
+}

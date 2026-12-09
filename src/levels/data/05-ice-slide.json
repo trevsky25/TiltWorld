@@ -1,5 +1,6 @@
 {
   "name": "Ice Slide",
+  "tip": "Carry your momentum across the ice. Begin braking before you reach the cup.",
   "marbleStart": [-4, 0.85, 0],
   "goal": {
     "position": [4, 0, 0],

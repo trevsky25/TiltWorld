@@ -1,5 +1,6 @@
 {
   "name": "Tarpit Drift",
+  "tip": "The marble glides on ice and slows on tar. Change your tilt as the surface changes.",
   "marbleStart": [-4, 0.85, 0],
   "goal": {
     "position": [4, 0, 0],

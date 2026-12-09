@@ -143,6 +143,13 @@ dialog.panel { position: fixed; }
 .preview-step.prev .icon { transform: scaleX(-1); }
 .preview-step:hover:enabled { background: #47394f; border-color: #ead8fa92; }
 .preview-step:disabled { opacity: .32; }
+.preview-chapter { color: #d3bcdf; font-size: 9px; margin-bottom: 7px; }
+.chapter-pick { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 4px 10px; }
+.chapter-pick .eyebrow { color: #d4c5e0; font-size: 9px; }
+.chapter-pick select {
+  min-width: 0; max-width: 81%; padding: 6px 8px; border-radius: 7px; border: 1px solid #e2cefc35;
+  background-color: #241e2e; color: var(--paper); font: 550 12px var(--sans); cursor: pointer;
+}
 .course-browser { min-width: 0; padding: 13px; display: flex; flex-direction: column; overflow: hidden; }
 .directory-filters { display: flex; gap: 3px; padding: 4px; border: 1px solid #e2cefc22; border-radius: 13px; background: #110e1b80; }
 .directory-filters button {

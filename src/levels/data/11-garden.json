@@ -1,5 +1,6 @@
 {
   "name": "Garden",
+  "tip": "Ride the moving platforms between gardens and collect every crystal along the way.",
   "marbleStart": [-4, 0.85, 0],
   "goal": {
     "position": [4, 0, 0],

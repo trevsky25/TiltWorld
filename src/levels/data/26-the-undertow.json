@@ -1,0 +1,39 @@
+{
+  "name": "The Undertow",
+  "tip": "Take the lift to the upper reservoir. Cross the icy shelf and descend through the shutter.",
+  "marbleStart": [-6, 0.76, 2],
+  "goal": {"position": [6, 0.5, 2], "size": [2.05, 0.5, 2.05], "holeRadius": 0.47, "color": 11190217},
+  "blocks": [
+    {"type": "platform", "position": [-6, 0, 2], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [-2, 1.15, 2], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [2, 1.15, 2], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [2, 1.15, -2], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [6, 0.5, -2], "size": [2.05, 0.5, 2.05], "material": {"color": 11190217}},
+    {"type": "platform", "position": [-4, 0.575, 2], "size": [2.03, 0.5, 1.6], "rotation": [0, 0, 0], "material": {"color": 9551288}, "motion": {"kind": "oscillate", "axis": [0, 1, 0], "amplitude": 0.575, "frequency": 0.1, "phase": -1.5708, "dwellFraction": 0.24}},
+    {"type": "platform", "position": [0, 1.1597, 2], "size": [2.03, 0.48, 1.26], "rotation": [0, 0, 0], "material": {"color": 10399677}},
+    {"type": "platform", "position": [2, 1.1597, 0], "size": [2.03, 0.48, 1.26], "rotation": [0, 1.5708, 0], "surface": "ice"},
+    {"type": "ramp", "position": [3.9756, 0.9988, -2], "size": [2.1315, 0.16, 1.26], "rotation": [0, 0, -0.3099]},
+    {"type": "wall", "position": [4.0305, 1.1702, -2.665], "size": [1.9823, 0.21, 0.1], "rotation": [0, 0, -0.3099]},
+    {"type": "wall", "position": [4.0305, 1.1702, -1.335], "size": [1.9823, 0.21, 0.1], "rotation": [0, 0, -0.3099]},
+    {"type": "platform", "position": [6, 0.5097, 0], "size": [2.03, 0.48, 1.26], "rotation": [0, -1.5708, 0], "material": {"color": 10399677}},
+    {"type": "wall", "position": [5.15, 0.98, 0], "size": [0.2, 0.48, 1.35], "rotation": [0, -1.5708, 0], "material": {"color": 11175801}, "motion": {"kind": "oscillate", "axis": [-1, 0, 0], "amplitude": 1.03, "frequency": 0.14}},
+    {"type": "wall", "position": [-6.97, 0.405, 2], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [-6, 0.405, 2.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [-6, 0.405, 1.03], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [-2, 1.555, 2.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [-2, 1.555, 1.03], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [2.97, 1.555, 2], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [2, 1.555, 2.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [1.03, 1.555, -2], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [2, 1.555, -2.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [6.97, 0.905, -2], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [6, 0.905, -2.97], "size": [1.6605, 0.34, 0.13]},
+    {"type": "wall", "position": [6.97, 0.905, 2], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [5.03, 0.905, 2], "size": [0.13, 0.34, 1.6605]},
+    {"type": "wall", "position": [6, 0.905, 2.97], "size": [1.6605, 0.34, 0.13]}
+  ],
+  "collectibles": [
+    {"position": [-2, 1.81, 2]},
+    {"position": [2, 1.81, -2]}
+  ]
+}

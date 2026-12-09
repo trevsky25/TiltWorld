@@ -1,5 +1,6 @@
 {
   "name": "Threading",
+  "tip": "Center the marble on the narrow beam. Use small corrections to keep it on course.",
   "marbleStart": [-4, 0.85, 0],
   "goal": {
     "position": [4, 0, 0],

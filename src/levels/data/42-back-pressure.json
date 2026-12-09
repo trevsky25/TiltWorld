@@ -1,0 +1,41 @@
+{
+  "name": "Back Pressure",
+  "tip": "Ascend the lift and clear the gate to the upper crystal. Return through the junction for the lower branch.",
+  "marbleStart": [-5, 0.76, 0],
+  "goal": {"position": [-1, 0, 4], "size": [1.95, 0.5, 1.95], "holeRadius": 0.445, "color": 12953261},
+  "blocks": [
+    {"type": "platform", "position": [-5, 0, 0], "size": [1.95, 0.5, 1.95], "material": {"color": 12953261}},
+    {"type": "platform", "position": [-1, 0, 0], "size": [1.95, 0.5, 1.95], "material": {"color": 12953261}},
+    {"type": "platform", "position": [-1, 1.1, -4], "size": [1.95, 0.5, 1.95], "material": {"color": 12953261}},
+    {"type": "platform", "position": [3, 1.1, -4], "size": [1.95, 0.5, 1.95], "material": {"color": 12953261}},
+    {"type": "platform", "position": [3, 0, 0], "size": [1.95, 0.5, 1.95], "material": {"color": 12953261}},
+    {"type": "platform", "position": [3, 0, 4], "size": [1.95, 0.5, 1.95], "material": {"color": 12953261}},
+    {"type": "platform", "position": [-3, 0.0097, 0], "size": [2.13, 0.48, 0.91], "rotation": [0, 0, 0], "surface": "ice"},
+    {"type": "platform", "position": [-1, 0.55, -2], "size": [2.13, 0.5, 1.6], "rotation": [0, 1.5708, 0], "material": {"color": 9551288}, "motion": {"kind": "oscillate", "axis": [0, 1, 0], "amplitude": 0.55, "frequency": 0.1, "phase": -1.5708, "dwellFraction": 0.24}},
+    {"type": "platform", "position": [1, 1.1097, -4], "size": [2.13, 0.48, 0.91], "rotation": [0, 0, 0], "material": {"color": 11770024}},
+    {"type": "wall", "position": [1, 1.58, -3.15], "size": [0.2, 0.48, 1.35], "rotation": [0, 0, 0], "material": {"color": 11175801}, "motion": {"kind": "oscillate", "axis": [0, 0, 1], "amplitude": 1.03, "frequency": 0.14}},
+    {"type": "platform", "position": [1, 0.0097, 0], "size": [2.13, 0.48, 0.73], "rotation": [0, 0, 0], "material": {"color": 11770024}},
+    {"type": "platform", "position": [3, 0.0097, 2], "size": [2.13, 0.48, 0.91], "rotation": [0, -1.5708, 0], "surface": "ice"},
+    {"type": "platform", "position": [1, 0.0097, 4], "size": [2.13, 0.48, 0.91], "rotation": [0, -3.1416, 0], "surface": "sticky"},
+    {"type": "wall", "position": [-5.92, 0.405, 0], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-5, 0.405, 0.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-5, 0.405, -0.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-1, 0.405, 0.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-1.92, 1.505, -4], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-1, 1.505, -4.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [3.92, 1.505, -4], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [3, 1.505, -3.08], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [3, 1.505, -4.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [3.92, 0.405, 0], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [3, 0.405, -0.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [3.92, 0.405, 4], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [3, 0.405, 4.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-1.92, 0.405, 4], "size": [0.13, 0.34, 1.5795]},
+    {"type": "wall", "position": [-1, 0.405, 4.92], "size": [1.5795, 0.34, 0.13]},
+    {"type": "wall", "position": [-1, 0.405, 3.08], "size": [1.5795, 0.34, 0.13]}
+  ],
+  "collectibles": [
+    {"position": [3, 1.76, -4]},
+    {"position": [3, 0.66, 4]}
+  ]
+}

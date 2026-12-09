@@ -1,4 +1,4 @@
-import { rotationAngle } from '../../utils/math';
+import { oscillationOffset, rotationAngle } from '../../utils/math';
 import * as THREE from 'three';
 import RAPIER from '@dimforge/rapier3d-compat';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -91,7 +91,7 @@ export class Pad implements Animatable {
     } else if (this.motion) {
       const m = this.motion;
       const t = time * m.frequency * Math.PI * 2 + (m.phase ?? 0);
-      const offset = Math.sin(t) * (m.amplitude ?? 1);
+      const offset = oscillationOffset(t, m.dwellFraction) * (m.amplitude ?? 1);
       this.mesh.position.set(
         this.basePos.x + this.motionAxis.x * offset,
         this.basePos.y + this.motionAxis.y * offset,
